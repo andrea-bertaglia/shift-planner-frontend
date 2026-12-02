@@ -17,7 +17,7 @@
 
 ## Fase 4 · Frontend MVP
 
-- [ ] **T16 · Repository e scheletro Next.js**
+- [x] **T16 · Repository e scheletro Next.js**
   Node 20+, GitHub CLI. Repository GitHub `shift-planner-frontend` collegata come `origin`.
   La cartella contiene già `docs/`, `README.md`, `CLAUDE.md`, `.gitignore`, `.env.example`: generare il progetto con
   `create-next-app` (JavaScript, Tailwind, App Router) in una cartella temporanea e spostarne qui i file, **senza** la sua

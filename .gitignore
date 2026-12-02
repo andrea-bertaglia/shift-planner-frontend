@@ -1,12 +1,28 @@
 # Segreti
 .env.local
 .env.*.local
+# tutti gli altri file .env, tranne l'esempio da copiare (voce presa dal generato di create-next-app)
+.env*
+!.env.example
+*.pem
 
 # Node / Next.js
 node_modules/
 .next/
 out/
+build/
 next-env.d.ts
+*.tsbuildinfo
+coverage/
+.pnp
+.pnp.*
+.vercel
+
+# Log di debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
 
 # Configurazione personale dell'assistente AI
 CLAUDE.local.md
