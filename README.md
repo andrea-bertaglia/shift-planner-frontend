@@ -26,6 +26,14 @@ cp .env.example .env.local
 npm run dev                            # http://localhost:3000
 ```
 
+Altri comandi utili:
+
+```bash
+npm run lint                           # controllo del codice con ESLint
+npm run build                          # build di produzione
+npm start                              # avvia la build di produzione
+```
+
 ## Account di prova (solo dati fittizi)
 
 | Ruolo | Email | Password |
@@ -40,3 +48,7 @@ npm run dev                            # http://localhost:3000
 - [Roadmap](docs/03-roadmap.md)
 - [Convenzioni](docs/04-convenzioni.md)
 - [Decisioni](docs/05-decisioni.md)
+
+## Come è stato sviluppato
+
+Il progetto è stato progettato e realizzato con un workflow assistito dall'AI (Claude Code). Specifiche, modello dei dati, contratto delle API e piano di lavoro (cartella docs/) sono stati definiti prima di scrivere codice. Ogni task della roadmap è stato sviluppato su un branch dedicato, verificato con test e prove manuali e integrato tramite pull request dopo la mia revisione.

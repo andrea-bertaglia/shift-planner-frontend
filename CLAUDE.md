@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # Shift Planner · Frontend
 
 Interfaccia Next.js per pianificare a mano i turni settimanali di un piccolo punto vendita (~20 dipendenti).
