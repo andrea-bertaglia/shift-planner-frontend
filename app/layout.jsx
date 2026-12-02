@@ -1,5 +1,7 @@
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
+import { AuthProvider } from '@/context/AuthContext';
+import Navbar from '@/components/Navbar';
 
 // Font caricati da next/font; le variabili CSS sono usate da Tailwind/shadcn in globals.css.
 const geistSans = Geist({
@@ -17,11 +19,17 @@ export const metadata = {
   description: 'Pianificazione settimanale dei turni di lavoro',
 };
 
-// Layout comune a tutte le pagine: qui in T17 arriveranno AuthProvider e Navbar.
+// Layout comune a tutte le pagine: AuthProvider rende utente e token disponibili ovunque,
+// la Navbar compare solo quando qualcuno è collegato.
 export default function RootLayout({ children }) {
   return (
     <html lang="it" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <AuthProvider>
+          <Navbar />
+          {children}
+        </AuthProvider>
+      </body>
     </html>
   );
 }
