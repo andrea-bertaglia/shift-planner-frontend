@@ -1,0 +1,65 @@
+# 01 · Interfaccia — Shift Planner (frontend)
+
+> Le **specifiche funzionali** (glossario, permessi, user story con criteri di accettazione) sono nella repository
+> backend: [`docs/01-specifiche.md`](https://github.com/il-tuo-username/shift-planner-backend/blob/main/docs/01-specifiche.md). Questo documento descrive come il frontend le realizza.
+> Il contratto delle API è in [`docs/03-api.md`](https://github.com/il-tuo-username/shift-planner-backend/blob/main/docs/03-api.md).
+
+## Obiettivo
+
+Interfaccia web di Shift Planner: il **responsabile** pianifica i turni giorno per giorno su una timeline e li
+controlla in una vista settimanale; il **dipendente** consulta i propri turni pubblicati. Tutte le regole
+(conflitti, indisponibilità, monte ore, copertura) sono calcolate dal backend: il frontend le mostra.
+
+## Pagine
+
+| Pagina | Chi | Contenuto | User story |
+|---|---|---|---|
+| `/login` | tutti | Form email + password | US-01 |
+| `/pianificazione` | responsabile | Selettore settimana, schede Lun … Dom + "Settimana"; nella scheda di un giorno la timeline; nella scheda "Settimana" la tabella d'insieme; form turno in un pannello laterale; pannello avvisi; pulsante pubblica | US-07 … US-13 |
+| `/dipendenti` | responsabile | Tabella dipendenti + pulsante "Nuovo" | US-02, US-03 |
+| `/dipendenti/[id]` | responsabile | Dati anagrafici, competenze, indisponibilità del dipendente | US-03, US-05 |
+| `/competenze` | responsabile | Elenco competenze modificabile | US-04 |
+| `/fabbisogno` | responsabile | Tabella fabbisogno per giorno | US-06 |
+| `/miei-turni` | dipendente | Elenco turni pubblicati per giorno, leggibile da telefono | US-14 |
+
+`/` reindirizza a `/pianificazione` (responsabile), `/miei-turni` (dipendente) o `/login` (non autenticato).
+
+## Pianificazione: timeline del giorno (vista di lavoro)
+
+- Asse orario orizzontale dalle 06:00 alle 02:00 del giorno dopo, con tacche ogni ora.
+- Una riga per dipendente attivo: a sinistra matricola, nome e **ore residue della settimana**
+  (`monte_ore − ore_pianificate`, da `riepilogo_ore` del backend), evidenziate se negative.
+- I turni sono barre posizionate sull'asse con orario e competenza; colore diverso se il turno ha avvisi.
+- Riga "Da assegnare" per i turni senza dipendente.
+- In fondo, una riga di copertura per ogni competenza con fabbisogno: le fasce sotto il minimo sono
+  evidenziate con l'indicazione "presenti/minimo" (es. "Cucina 1/2").
+- Filtro per competenza; clic su una barra → form del turno; pulsante "Nuovo turno" → form con il giorno già impostato.
+
+## Pianificazione: vista settimanale (riepilogo)
+
+- Tabella: righe = dipendenti (+ "Da assegnare"), colonne = giorni, celle con i turni ("09–14 Cassa"), colorati se hanno avvisi.
+- Ultima colonna: ore pianificate / monte ore. Sotto ogni giorno: numero di fasce scoperte.
+- Clic sull'intestazione di un giorno → timeline di quel giorno; clic su un turno → form.
+
+## Form del turno
+
+Campi: giorno, ora inizio, ora fine, competenza, dipendente (facoltativo). Scelto il dipendente, il form mostra le
+ore residue e, se la durata del turno le supera, il suggerimento "Mario Rossi ha 3 h residue, questo turno è di 4 h".
+Gli errori bloccanti restituiti dal backend compaiono nel form; gli avvisi in un toast e nel pannello avvisi.
+
+## Pubblicazione
+
+Pulsante "Pubblica": se il backend risponde `AVVISI_DA_CONFERMARE` si apre una finestra di conferma con l'elenco
+degli avvisi; confermando si rimanda la richiesta con `conferma_avvisi: true`. Lo stato della settimana
+("Bozza" / "Pubblicata il …") è sempre visibile in alto.
+
+## Demo finale (scaletta)
+
+1. Login come responsabile (`responsabile@demo.it`).
+2. Aprire la settimana di demo (già popolata dal seed) sulla timeline del lunedì.
+3. Creare un turno valido → salvato, residuo ore aggiornato.
+4. Creare un turno sovrapposto → errore bloccante "parlante".
+5. Assegnare un turno in una fascia di indisponibilità → salvato con avviso.
+6. Mostrare una fascia sotto fabbisogno nella riga di copertura.
+7. Passare alla vista settimanale.
+8. Pubblicare (conferma avvisi) → login come dipendente → "I miei turni".

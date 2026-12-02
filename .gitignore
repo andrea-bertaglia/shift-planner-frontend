@@ -1,0 +1,18 @@
+# Segreti
+.env.local
+.env.*.local
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+
+# Configurazione personale dell'assistente AI
+CLAUDE.local.md
+.claude/
+
+# Sistema / editor
+.DS_Store
+.vscode/
+.idea/

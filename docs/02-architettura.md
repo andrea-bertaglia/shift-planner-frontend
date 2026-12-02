@@ -1,0 +1,93 @@
+# 02 · Architettura del frontend
+
+> Architettura del backend: [`docs/06-architettura.md`](https://github.com/il-tuo-username/shift-planner-backend/blob/main/docs/06-architettura.md).
+
+## Principi
+
+- **Next.js (App Router)** usato in modo semplice: ogni pagina è un componente client (`'use client'`) che chiama
+  il backend FastAPI con `fetch`. Nessuna logica nei componenti server, nessuna API route di Next.
+- Il frontend **mostra, non decide**: problemi, ore e copertura arrivano già calcolati dal backend.
+- Tutte le chiamate passano da `services/` → `lib/api.js`, che aggiunge il token e traduce gli errori.
+
+## Struttura delle cartelle
+
+```
+shift-planner-frontend/
+├── app/                       # App Router di Next.js
+│   ├── layout.jsx             # html, font, <AuthProvider>, <Toaster>
+│   ├── globals.css            # Tailwind
+│   ├── page.jsx               # "/" → reindirizza in base al ruolo (o a /login)
+│   ├── login/page.jsx
+│   ├── pianificazione/page.jsx    # responsabile: timeline dei giorni + vista settimanale + avvisi
+│   ├── dipendenti/page.jsx        # responsabile: elenco
+│   ├── dipendenti/[id]/page.jsx   # responsabile: dettaglio + competenze + indisponibilità
+│   ├── competenze/page.jsx        # responsabile
+│   ├── fabbisogno/page.jsx        # responsabile
+│   └── miei-turni/page.jsx        # dipendente
+├── components/
+│   ├── ui/                    # componenti shadcn/ui (generati, non si modificano a mano)
+│   ├── Navbar.jsx             # voci diverse per responsabile e dipendente, logout
+│   ├── ProteggiPagina.jsx     # mostra la pagina solo se loggato e con il ruolo giusto
+│   ├── MessaggioErrore.jsx    # mostra errore.messaggio
+│   ├── SelettoreSettimana.jsx # ← settimana →  e schede Lun … Dom / Settimana
+│   ├── TimelineGiorno.jsx     # asse orario + una RigaTimeline per dipendente + righe di copertura
+│   ├── RigaTimeline.jsx       # nome, ore residue, barre dei turni
+│   ├── RigaCopertura.jsx      # fasce sotto fabbisogno di una competenza
+│   ├── TabellaSettimana.jsx   # vista d'insieme: dipendenti × giorni
+│   ├── FormTurno.jsx          # mostra anche le ore residue del dipendente scelto
+│   ├── PannelloAvvisi.jsx
+│   └── FormDipendente.jsx
+├── context/
+│   └── AuthContext.jsx        # utente, token, login(), logout(); salva il token in localStorage
+├── services/                  # una funzione per ogni rotta del backend
+│   ├── autenticazione.js
+│   ├── dipendenti.js
+│   ├── competenze.js
+│   ├── indisponibilita.js
+│   ├── fabbisogno.js
+│   ├── settimane.js           # include pubblica()
+│   └── turni.js
+├── lib/
+│   ├── api.js                 # UNICO punto con fetch: base URL, token, errori → ErroreApi
+│   ├── date.js                # formattazione date/ore in it-IT, calcolo lunedì, ecc.
+│   ├── timeline.js            # converte un orario in posizione (%) sull'asse della timeline
+│   └── utils.js               # cn() di shadcn
+├── public/
+├── .env.example               # NEXT_PUBLIC_API_URL=http://localhost:8000
+├── components.json · jsconfig.json · next.config.mjs · package.json
+```
+
+**Linguaggio:** JavaScript (`.jsx` / `.js`).
+
+**Timeline:** costruita a mano, senza librerie di calendario. Ogni riga è un `div` con `position: relative`;
+ogni turno è un `div` con `position: absolute` e `left`/`width` in percentuale, calcolati da `lib/timeline.js`
+sull'asse 06:00 → 02:00 del giorno dopo (20 ore, costanti `ORA_INIZIO_ASSE` e `ORA_FINE_ASSE`).
+Un turno compare nel giorno in cui inizia; se finisce oltre la fine dell'asse viene tagliato con il simbolo "→".
+Le ore residue e la copertura arrivano già calcolate dal backend (`riepilogo_ore`, `copertura`): il frontend
+le mostra soltanto. Unico calcolo lato client: nel form, `residuo − durata del turno` per il suggerimento di US-08.
+
+### Flusso tipico: salvare un turno
+
+```
+FormTurno  →  services/turni.creaTurno(dati)  →  lib/api.js  POST /turni
+   ├─ 201 → toast "Turno salvato" (+ avvisi) → ricarica GET /settimane/{data}
+   └─ ErroreApi codice TURNO_NON_VALIDO → mostra errore.messaggio e i dettagli.problemi nel form
+```
+
+## Autenticazione
+
+- `services/autenticazione.js` chiama `POST /login`; `AuthContext` salva `access_token` e utente in `localStorage`.
+- `lib/api.js` aggiunge `Authorization: Bearer <token>` a ogni richiesta.
+- All'avvio `AuthContext` legge il token e chiama `GET /me`; se fallisce, logout.
+- `ProteggiPagina` riceve il ruolo richiesto: non autenticato → `/login`; ruolo sbagliato → messaggio "Non hai i permessi per questa pagina".
+
+## Gestione degli errori
+
+- `lib/api.js` è l'**unico** punto in cui si chiama `fetch`. Se la risposta non è ok, legge il JSON e
+  lancia un `ErroreApi` con `status`, `codice`, `messaggio`, `dettagli`.
+- Se il backend non risponde (server spento), `lib/api.js` lancia un `ErroreApi` con codice
+  `SERVER_NON_RAGGIUNGIBILE` e messaggio "Impossibile contattare il server. È avviato?".
+- `401` → logout automatico e redirect a `/login`.
+- I componenti mostrano **sempre** `errore.messaggio` all'utente (componente `MessaggioErrore`),
+  e usano `errore.codice` solo per decidere cosa fare (es. `AVVISI_DA_CONFERMARE` → apri la conferma).
+- Nessun `alert()`: errori nel form vicino al campo o in un box; esiti in un toast (shadcn `sonner`).
