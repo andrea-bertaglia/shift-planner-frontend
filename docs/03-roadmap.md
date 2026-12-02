@@ -24,7 +24,7 @@
   cartella `.git` e unendo `.gitignore` e `README.md`. Se viene generato `AGENTS.md`, va lasciato e importato in testa a
   `CLAUDE.md` con la riga `@AGENTS.md`. Poi shadcn/ui, `lib/api.js`, `.env.local`. Nel backend il CORS ammette `http://localhost:3000`.
   *Fatto quando:* la home chiama `GET /salute` e mostra "Backend ok"; `git push` funziona.
-- [ ] **T17 · Login e protezione pagine** (US-01) — `AuthContext`, `/login`, `ProteggiPagina`, `Navbar`, redirect in base al ruolo, logout su 401.
+- [x] **T17 · Login e protezione pagine** (US-01) — `AuthContext`, `/login`, `ProteggiPagina`, `Navbar`, redirect in base al ruolo, logout su 401.
   *Fatto quando:* login con entrambi gli account demo; credenziali errate mostrano il messaggio del backend; un dipendente su `/pianificazione` vede "Non hai i permessi".
 - [ ] **T18 · Pagine anagrafica** (US-02 … US-06) — `/competenze`, `/dipendenti`, `/dipendenti/[id]` (con indisponibilità), `/fabbisogno`.
   *Fatto quando:* ogni operazione CRUD funziona e gli errori del backend (es. `MATRICOLA_GIA_USATA`) compaiono nel form.
