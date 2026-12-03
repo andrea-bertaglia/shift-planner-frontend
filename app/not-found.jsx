@@ -6,7 +6,7 @@ export default function PaginaNonTrovata() {
   return (
     <main className="mx-auto w-full max-w-6xl p-6">
       <h1 className="text-xl font-semibold">Pagina non trovata</h1>
-      <p className="mt-2 text-muted-foreground">L&apos;indirizzo non esiste o la pagina non è ancora disponibile.</p>
+      <p className="mt-2 text-muted-foreground">Questo indirizzo non esiste.</p>
       <Link href="/" className="mt-4 inline-block underline underline-offset-4">
         Torna alla pagina iniziale
       </Link>

@@ -1,7 +1,7 @@
 # 05 · Decisioni del frontend
 
 > Formato: decisione · motivazione · alternativa scartata.
-> Decisioni del backend e comuni: [`docs/09-decisioni.md`](https://github.com/il-tuo-username/shift-planner-backend/blob/main/docs/09-decisioni.md).
+> Decisioni del backend e comuni: [`docs/09-decisioni.md`](https://github.com/andrea-bertaglia/shift-planner-backend/blob/main/docs/09-decisioni.md).
 
 <a id="d01"></a>
 **D01 · Next.js usato "in modo semplice"**

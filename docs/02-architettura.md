@@ -1,6 +1,6 @@
 # 02 · Architettura del frontend
 
-> Architettura del backend: [`docs/06-architettura.md`](https://github.com/il-tuo-username/shift-planner-backend/blob/main/docs/06-architettura.md).
+> Architettura del backend: [`docs/06-architettura.md`](https://github.com/andrea-bertaglia/shift-planner-backend/blob/main/docs/06-architettura.md).
 
 ## Principi
 
@@ -39,7 +39,7 @@ shift-planner-frontend/
 │   ├── TabellaSettimana.jsx   # vista d'insieme: dipendenti × giorni
 │   ├── FormTurno.jsx          # mostra anche le ore residue del dipendente scelto
 │   ├── PannelloAvvisi.jsx     # problemi della settimana; il clic apre il giorno ed evidenzia turno o fascia
-│   ├── PubblicaSettimana.jsx # stato (Bozza / Pubblicata il …), pulsante "Pubblica" e conferma degli avvisi
+│   ├── PubblicaSettimana.jsx  # stato (Bozza / Pubblicata il …), pulsante "Pubblica" e conferma degli avvisi
 │   ├── FormSalva.jsx          # parte comune dei form: invio, errore del backend, Salva/Annulla
 │   ├── Campo.jsx              # etichetta + campo (o menu a tendina)
 │   ├── CampiFascia.jsx        # giorno, inizio, fine (indisponibilità e fabbisogno)
@@ -49,8 +49,8 @@ shift-planner-frontend/
 │   ├── RigaElenco.jsx         # riga con Modifica ed Elimina
 │   └── PulsanteConferma.jsx   # chiede conferma prima di agire
 ├── context/
-│   └── AuthContext.jsx        # utente, token, login(), logout(); salva il token in localStorage
-├── services/                  # una funzione per ogni rotta del backend
+│   └── AuthContext.jsx        # utente, login(), logout(); salva il token in localStorage
+├── services/                  # una funzione per ogni rotta del backend usata dal frontend
 │   ├── autenticazione.js
 │   ├── dipendenti.js
 │   ├── competenze.js
@@ -66,12 +66,14 @@ shift-planner-frontend/
 │   ├── righe.js               # righe dei dipendenti e filtro, comuni a timeline e vista settimanale
 │   ├── colori.js              # colore di una competenza in base al suo id
 │   └── utils.js               # cn() di shadcn
-├── public/
 ├── .env.example               # NEXT_PUBLIC_API_URL=http://localhost:8000
-├── components.json · jsconfig.json · next.config.mjs · package.json
+└── components.json · eslint.config.mjs · jsconfig.json · next.config.mjs · package.json
 ```
 
 **Linguaggio:** JavaScript (`.jsx` / `.js`).
+
+**`next.config.mjs`:** `cacheComponents` è attivo. Cambiando pagina, Next.js nasconde quella precedente invece di eliminarla:
+tornando indietro si ritrova com'era (es. il giorno scelto nella pianificazione), con i dati ricaricati dal backend.
 
 **Timeline:** costruita a mano, senza librerie di calendario. Ogni riga è un `div` con `position: relative`;
 ogni turno è un `div` con `position: absolute` e `left`/`width` in percentuale, calcolati da `lib/timeline.js`
@@ -95,7 +97,7 @@ FormTurno  →  services/turni.creaTurno(dati)  →  lib/api.js  POST /turni
 
 ## Autenticazione
 
-- `services/autenticazione.js` chiama `POST /login`; `AuthContext` salva `access_token` e utente in `localStorage`.
+- `services/autenticazione.js` chiama `POST /login`; `AuthContext` salva `access_token` in `localStorage` e tiene l'utente nello stato.
 - `lib/api.js` aggiunge `Authorization: Bearer <token>` a ogni richiesta.
 - All'avvio `AuthContext` legge il token e chiama `GET /me`; se fallisce, logout.
 - `ProteggiPagina` riceve il ruolo richiesto: non autenticato → `/login`; ruolo sbagliato → messaggio "Non hai i permessi per questa pagina".
@@ -117,4 +119,4 @@ FormTurno  →  services/turni.creaTurno(dati)  →  lib/api.js  POST /turni
 - `401` → logout automatico e redirect a `/login`.
 - I componenti mostrano **sempre** `errore.messaggio` all'utente (componente `MessaggioErrore`),
   e usano `errore.codice` solo per decidere cosa fare (es. `AVVISI_DA_CONFERMARE` → apri la conferma).
-- Nessun `alert()`: errori nel form vicino al campo o in un box; esiti in un toast (shadcn `sonner`).
+- Nessun `alert()`: errori in un riquadro nel form o nella pagina; esiti in un toast (shadcn `sonner`).

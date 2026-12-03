@@ -1,8 +1,8 @@
 # 01 · Interfaccia — Shift Planner (frontend)
 
 > Le **specifiche funzionali** (glossario, permessi, user story con criteri di accettazione) sono nella repository
-> backend: [`docs/01-specifiche.md`](https://github.com/il-tuo-username/shift-planner-backend/blob/main/docs/01-specifiche.md). Questo documento descrive come il frontend le realizza.
-> Il contratto delle API è in [`docs/03-api.md`](https://github.com/il-tuo-username/shift-planner-backend/blob/main/docs/03-api.md).
+> backend: [`docs/01-specifiche.md`](https://github.com/andrea-bertaglia/shift-planner-backend/blob/main/docs/01-specifiche.md). Questo documento descrive come il frontend le realizza.
+> Il contratto delle API è in [`docs/03-api.md`](https://github.com/andrea-bertaglia/shift-planner-backend/blob/main/docs/03-api.md).
 
 ## Obiettivo
 
@@ -16,13 +16,13 @@ controlla in una vista settimanale; il **dipendente** consulta i propri turni pu
 |---|---|---|---|
 | `/login` | tutti | Form email + password | US-01 |
 | `/pianificazione` | responsabile | Selettore settimana, schede Lun … Dom + "Settimana"; nella scheda di un giorno la timeline; nella scheda "Settimana" la tabella d'insieme; form turno in un pannello laterale; pannello avvisi; pulsante pubblica | US-07 … US-13 |
-| `/dipendenti` | responsabile | Tabella dipendenti + pulsante "Nuovo" | US-02, US-03 |
+| `/dipendenti` | responsabile | Tabella dipendenti con filtro attivi/inattivi + pulsante "Nuovo" | US-02, US-03 |
 | `/dipendenti/[id]` | responsabile | Dati anagrafici, competenze, indisponibilità del dipendente | US-03, US-05 |
 | `/competenze` | responsabile | Elenco competenze modificabile | US-04 |
-| `/fabbisogno` | responsabile | Tabella fabbisogno per giorno | US-06 |
+| `/fabbisogno` | responsabile | Elenco del fabbisogno giorno per giorno, modificabile | US-06 |
 | `/miei-turni` | dipendente | Elenco turni pubblicati per giorno, leggibile da telefono | US-14 |
 
-`/` reindirizza a `/pianificazione` (responsabile), `/miei-turni` (dipendente) o `/login` (non autenticato).
+`/` reindirizza a `/pianificazione` (responsabile), `/miei-turni` (dipendente) o `/login` (non autenticato). Un indirizzo che non esiste mostra "Pagina non trovata".
 
 ## Pianificazione: timeline del giorno (vista di lavoro)
 
@@ -64,6 +64,7 @@ ore residue e, se la durata del turno le supera, il suggerimento "Mario Rossi ha
 Se l'ora di fine è minore di quella di inizio il turno finisce il giorno dopo (22:00 → 02:00): il form lo scrive, insieme alla durata.
 Si possono scegliere solo i dipendenti attivi; se il turno è già assegnato a uno disattivato, il form lo mostra come "(inattivo)".
 Gli errori bloccanti restituiti dal backend compaiono nel form; gli avvisi in un toast e nel pannello avvisi.
+Durante il salvataggio il pannello non si chiude, nemmeno con Esc: la richiesta è già partita.
 
 ## Pubblicazione
 

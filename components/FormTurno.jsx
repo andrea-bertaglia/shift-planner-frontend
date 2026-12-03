@@ -15,6 +15,7 @@ import { creaTurno, eliminaTurno, modificaTurno } from '@/services/turni';
 export default function FormTurno({ turno, data, settimana, dipendenti, competenze, onSalvato, onChiudi }) {
   // I valori stanno nello stato (e non solo nei campi) perché durata e ore residue si aggiornano mentre si scrive.
   const [campi, setCampi] = useState(() => valoriIniziali(turno, data));
+  const [invio, setInvio] = useState(false);
 
   function cambia(evento) {
     setCampi({ ...campi, [evento.target.name]: evento.target.value });
@@ -35,12 +36,23 @@ export default function FormTurno({ turno, data, settimana, dipendenti, competen
       inizio,
       fine,
     };
-    const { avvisi } = turno
-      ? await modificaTurno(turno.id, dati)
-      : await creaTurno({ ...dati, settimana_id: settimana.settimana.id });
-    await onSalvato();
-    onChiudi();
-    mostraEsito(avvisi);
+    setInvio(true);
+    try {
+      const { avvisi } = turno
+        ? await modificaTurno(turno.id, dati)
+        : await creaTurno({ ...dati, settimana_id: settimana.settimana.id });
+      await onSalvato();
+      onChiudi();
+      mostraEsito(avvisi);
+    } finally {
+      setInvio(false); // anche in caso di errore, che viene mostrato da FormSalva
+    }
+  }
+
+  // Tasto Esc. Durante il salvataggio si ignora: la richiesta è già partita e, quando finisce, chiude il pannello.
+  // Se nel frattempo se ne aprisse un altro, chiuderebbe quello.
+  function chiudiPannello() {
+    if (!invio) onChiudi();
   }
 
   async function elimina() {
@@ -52,7 +64,7 @@ export default function FormTurno({ turno, data, settimana, dipendenti, competen
 
   return (
     // disablePointerDismissal: un clic fuori dal pannello non fa perdere quello che si è scritto.
-    <Sheet open disablePointerDismissal onOpenChange={onChiudi}>
+    <Sheet open disablePointerDismissal onOpenChange={chiudiPannello}>
       <SheetContent showCloseButton={false} className="overflow-y-auto data-[side=right]:w-full">
         <SheetHeader>
           <SheetTitle>{turno ? 'Modifica turno' : 'Nuovo turno'}</SheetTitle>
