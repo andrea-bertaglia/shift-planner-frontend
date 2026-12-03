@@ -71,6 +71,11 @@ Pulsante "Pubblica": se il backend risponde `AVVISI_DA_CONFERMARE` si apre una f
 degli avvisi; confermando si rimanda la richiesta con `conferma_avvisi: true`. Lo stato della settimana
 ("Bozza" / "Pubblicata il …") è sempre visibile in alto.
 
+- Con problemi bloccanti il pulsante è disabilitato e sotto c'è scritto il motivo. Se compaiono dopo il caricamento della
+  pagina, il backend risponde `SETTIMANA_CON_ERRORI`: il messaggio va in un toast e la settimana si ricarica.
+- Una settimana pubblicata resta modificabile: una riga dice quanti turni sono stati aggiunti o modificati dopo la
+  pubblicazione (quelli eliminati non si contano). "Pubblica di nuovo" aggiorna data e ora e azzera il conteggio.
+
 ## Demo finale (scaletta)
 
 1. Login come responsabile (`responsabile@demo.it`).

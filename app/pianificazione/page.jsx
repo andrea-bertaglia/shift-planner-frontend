@@ -1,12 +1,13 @@
 'use client';
 
-// /pianificazione · solo responsabile: i turni di un giorno (timeline) o di tutta la settimana (tabella), con avvisi e copertura (US-07 … US-12).
+// /pianificazione · solo responsabile: i turni di un giorno (timeline) o di tutta la settimana (tabella), con avvisi, copertura e pubblicazione (US-07 … US-13).
 import { useEffect, useState } from 'react';
 import Campo from '@/components/Campo';
 import FormTurno from '@/components/FormTurno';
 import MessaggioErrore from '@/components/MessaggioErrore';
 import PannelloAvvisi from '@/components/PannelloAvvisi';
 import ProteggiPagina from '@/components/ProteggiPagina';
+import PubblicaSettimana from '@/components/PubblicaSettimana';
 import SelettoreSettimana from '@/components/SelettoreSettimana';
 import TabellaSettimana from '@/components/TabellaSettimana';
 import TimelineGiorno from '@/components/TimelineGiorno';
@@ -103,6 +104,7 @@ function Settimana({ lunedi, giorno, competenzaId, onCambiaGiorno, onCambiaCompe
     <>
       {/* Se fallisce solo l'aggiornamento dopo un salvataggio, i turni restano visibili sotto l'errore. */}
       <MessaggioErrore errore={errore} />
+      <PubblicaSettimana settimana={dati.settimana} onAggiorna={ricarica} />
       <PannelloAvvisi problemi={dati.settimana.problemi} onApri={apriProblema} />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="w-48">
