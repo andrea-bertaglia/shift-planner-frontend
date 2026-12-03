@@ -62,6 +62,7 @@ shift-planner-frontend/
 │   ├── useDati.js             # hook: carica i dati di una pagina e li ricarica dopo una modifica
 │   ├── date.js                # formattazione date/ore in it-IT, calcolo lunedì, ecc.
 │   ├── timeline.js            # converte un orario in posizione (%) sull'asse della timeline
+│   ├── righe.js               # righe dei dipendenti e filtro, comuni a timeline e vista settimanale
 │   ├── colori.js              # colore di una competenza in base al suo id
 │   └── utils.js               # cn() di shadcn
 ├── public/

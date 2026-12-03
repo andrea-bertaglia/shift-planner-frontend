@@ -50,8 +50,12 @@ Sopra la timeline, con tutti i problemi della settimana (icona, testo e colore p
 ## Pianificazione: vista settimanale (riepilogo)
 
 - Tabella: righe = dipendenti (+ "Da assegnare"), colonne = giorni, celle con i turni ("09–14 Cassa"), colorati se hanno avvisi.
-- Ultima colonna: ore pianificate / monte ore. Sotto ogni giorno: numero di fasce scoperte.
+- Ultima colonna: ore pianificate / monte ore, evidenziate se superate. Sotto ogni giorno: numero di fasce scoperte.
+- Stesse righe della timeline: dipendenti attivi, più quelli disattivati che hanno ancora turni nella settimana.
 - Clic sull'intestazione di un giorno → timeline di quel giorno; clic su un turno → form.
+- "Nuovo turno" apre il form sul lunedì (il giorno si cambia nel form); dopo il salvataggio si resta nella tabella.
+- Il filtro per competenza vale anche qui: chi la possiede o in settimana ha un turno di quella competenza.
+- Clic su un avviso → si passa alla timeline del giorno, come dalle altre schede.
 
 ## Form del turno
 

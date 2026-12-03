@@ -1,5 +1,5 @@
-// components/SelettoreSettimana.jsx · frecce per cambiare settimana e schede Lun … Dom per scegliere il giorno.
-// lunedi = "2026-12-07"; giorno = 0 (lunedì) … 6 (domenica).
+// components/SelettoreSettimana.jsx · frecce per cambiare settimana e schede Lun … Dom + Settimana per scegliere la vista.
+// lunedi = "2026-12-07"; giorno = 0 (lunedì) … 6 (domenica), oppure null = scheda "Settimana".
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { aggiungiGiorni, formattaData, GIORNI } from '@/lib/date';
@@ -31,7 +31,8 @@ export default function SelettoreSettimana({ lunedi, giorno, onCambiaLunedi, onC
         </Button>
       </div>
 
-      <div className="grid grid-cols-7 gap-1">
+      {/* Su telefono le otto schede stanno su due righe da quattro. */}
+      <div className="grid grid-cols-4 gap-1 sm:grid-cols-8">
         {GIORNI.map((nome, numero) => (
           <Button
             key={nome}
@@ -44,6 +45,14 @@ export default function SelettoreSettimana({ lunedi, giorno, onCambiaLunedi, onC
             <span className="text-xs font-normal">{formattaData(aggiungiGiorni(lunedi, numero))}</span>
           </Button>
         ))}
+        <Button
+          variant={giorno === null ? 'default' : 'outline'}
+          aria-pressed={giorno === null}
+          className="h-auto px-1 py-1"
+          onClick={() => onCambiaGiorno(null)}
+        >
+          Settimana
+        </Button>
       </div>
     </div>
   );
