@@ -4,6 +4,7 @@
 // Le voci dipendono dal ruolo (pagine da docs/01-interfaccia.md, alcune arrivano nei task successivi).
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
+import PulsanteTema from '@/components/PulsanteTema';
 import { Button } from '@/components/ui/button';
 
 const VOCI = {
@@ -36,6 +37,7 @@ export default function Navbar() {
         ))}
         <div className="ml-auto flex items-center gap-3">
           <span className="text-sm">{nome}</span>
+          <PulsanteTema />
           <Button variant="outline" size="sm" onClick={logout}>
             Esci
           </Button>

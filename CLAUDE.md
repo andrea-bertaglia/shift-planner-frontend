@@ -43,6 +43,8 @@ npm run build
 7. Mai leggere, stampare o mettere su git `.env.local`.
 8. Se serve una rotta o un campo che il contratto delle API non prevede, fermati e segnalalo: va prima aggiunto al backend.
 9. Codice semplice, solo quello che serve al task. Nuove librerie solo se motivate in `docs/05-decisioni.md`.
+10. Colori solo tramite le variabili del tema in `app/globals.css` (classi semantiche di shadcn e variabili per competenze
+    e stati), mai scritti a mano nei componenti. Ogni pagina deve funzionare in tema chiaro e scuro.
 
 ## Git
 
