@@ -38,7 +38,7 @@ shift-planner-frontend/
 │   ├── RigaCopertura.jsx      # fasce sotto fabbisogno di una competenza
 │   ├── TabellaSettimana.jsx   # vista d'insieme: dipendenti × giorni
 │   ├── FormTurno.jsx          # mostra anche le ore residue del dipendente scelto
-│   ├── PannelloAvvisi.jsx
+│   ├── PannelloAvvisi.jsx     # problemi della settimana; il clic apre il giorno ed evidenzia turno o fascia
 │   ├── FormSalva.jsx          # parte comune dei form: invio, errore del backend, Salva/Annulla
 │   ├── Campo.jsx              # etichetta + campo (o menu a tendina)
 │   ├── CampiFascia.jsx        # giorno, inizio, fine (indisponibilità e fabbisogno)
@@ -78,6 +78,8 @@ Un turno compare nel giorno in cui inizia, anche se finisce dopo mezzanotte. Se 
 con un simbolo e l'orario scritto resta quello vero: "→" se finisce dopo le 02:00, "←" se inizia prima delle 06:00.
 Una barra con "←" è larga almeno 2 ore, così anche un turno 01:00–05:00, tutto fuori dall'asse, si vede.
 Turni contemporanei nella stessa riga (es. due "Da assegnare") vanno su corsie diverse, una sotto l'altra.
+Le righe di copertura usano i problemi `COPERTURA_INSUFFICIENTE`, che il backend ha già unito in fasce; da `copertura`
+si ricava solo quali competenze hanno un fabbisogno quel giorno. Le fasce seguono le stesse regole delle barre.
 Le ore residue e la copertura arrivano già calcolate dal backend (`riepilogo_ore`, `copertura`): il frontend
 le mostra soltanto. Unico calcolo lato client: nel form, `residuo − durata del turno` per il suggerimento di US-08.
 

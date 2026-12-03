@@ -34,7 +34,7 @@
   *Fatto quando:* la settimana demo mostra le barre nella posizione giusta, incluso un turno che supera la mezzanotte.
 - [x] **T20 · Form turno** (US-08) — crea/modifica/elimina dalla timeline, ore residue nel form, errori bloccanti nel form, avvisi in toast.
   *Fatto quando:* un turno sovrapposto mostra l'errore del backend nel form; un turno oltre il residuo mostra il suggerimento e, dopo il salvataggio, l'avviso.
-- [ ] **T21 · Avvisi e copertura** (US-09, US-11) — `PannelloAvvisi`, `RigaCopertura` in fondo alla timeline.
+- [x] **T21 · Avvisi e copertura** (US-09, US-11) — `PannelloAvvisi`, `RigaCopertura` in fondo alla timeline.
   *Fatto quando:* gli avvisi della settimana demo compaiono nel pannello; cliccandone uno si apre il giorno giusto.
 - [ ] **T22 · Vista settimanale** (US-10, US-12) — `TabellaSettimana`, passaggio timeline ↔ settimana.
 
