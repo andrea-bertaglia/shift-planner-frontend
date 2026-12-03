@@ -25,6 +25,11 @@ export default function PulsanteConferma({ testo, domanda, descrizione, onConfer
     setAperta(true);
   }
 
+  // Tasto Esc o Annulla. Durante l'invio si ignora: la richiesta è già partita, chiudere non la annullerebbe.
+  function chiudi() {
+    if (!invio) setAperta(false);
+  }
+
   async function conferma() {
     setInvio(true);
     setErrore(null);
@@ -42,7 +47,7 @@ export default function PulsanteConferma({ testo, domanda, descrizione, onConfer
       <Button variant="outline" size="sm" onClick={apri} {...proprieta}>
         {testo}
       </Button>
-      <AlertDialog open={aperta} onOpenChange={setAperta}>
+      <AlertDialog open={aperta} onOpenChange={chiudi}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{domanda}</AlertDialogTitle>

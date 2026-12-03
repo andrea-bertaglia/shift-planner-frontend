@@ -1,7 +1,7 @@
 # 03 · Roadmap del frontend
 
 > La numerazione dei task è comune alle due repository: i task T00–T15 e la parte BE di T23–T26 sono nella roadmap
-> del backend, [`docs/07-roadmap.md`](https://github.com/il-tuo-username/shift-planner-backend/blob/main/docs/07-roadmap.md).
+> del backend, [`docs/07-roadmap.md`](https://github.com/andrea-bertaglia/shift-planner-backend/blob/main/docs/07-roadmap.md).
 > Il frontend parte quando il backend ha raggiunto il traguardo MVP (T15).
 > Spunta la casella quando il task rispetta il "Fatto quando".
 
@@ -49,7 +49,7 @@
 
 ## Fase 6 · Rifinitura
 
-- [ ] **T25-FE · Pulizia** — README aggiornato, nessun `console.log` di debug, lint e build puliti.
+- [x] **T25-FE · Pulizia** — README aggiornato, nessun `console.log` di debug, lint e build puliti.
 - [ ] **T26-FE · Prova generale** — clonare entrambe le repository in una cartella nuova e avviare tutto seguendo solo i README.
 
 ## Estensioni (parte frontend)

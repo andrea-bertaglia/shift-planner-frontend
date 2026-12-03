@@ -1,6 +1,6 @@
 # 04 · Convenzioni del frontend
 
-> Convenzioni comuni e del backend: [`docs/08-convenzioni.md`](https://github.com/il-tuo-username/shift-planner-backend/blob/main/docs/08-convenzioni.md).
+> Convenzioni comuni e del backend: [`docs/08-convenzioni.md`](https://github.com/andrea-bertaglia/shift-planner-backend/blob/main/docs/08-convenzioni.md).
 
 ## Nomi
 
@@ -22,7 +22,7 @@ Termini di dominio in italiano, come nel glossario del backend (**competenza**, 
 - **Colori solo tramite le variabili del tema** (`app/globals.css`), mai scritti a mano nei componenti (no `bg-white`, `text-red-600`, `#fff`):
   - classi semantiche di shadcn: `bg-background`, `text-foreground`, `border`, `bg-muted`, `text-muted-foreground`…
   - variabili nostre, sempre in coppia sfondo + testo: competenze tramite `coloreCompetenza(id)` di `lib/colori.js` (variabili `--competenza-1` … `--competenza-6`),
-    stati `bg-avviso text-avviso-foreground` (anche `errore`, `ok`), `tratteggio-indisponibile text-indisponibile-foreground` per le indisponibilità.
+    stati `bg-avviso text-avviso-foreground` (anche `errore`, `ok`).
   - un colore nuovo si aggiunge con il valore chiaro in `:root` e quello scuro in `.dark`, contrasto testo/sfondo almeno 4.5:1.
   - le classi Tailwind si scrivono per intero: `` `bg-competenza-${n}` `` non viene generata.
 - Date mostrate sempre in formato italiano tramite `lib/date.js` (`lun 07/12`, `09:00`).

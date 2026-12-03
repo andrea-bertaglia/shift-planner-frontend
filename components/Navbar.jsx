@@ -1,7 +1,7 @@
 'use client';
 
 // components/Navbar.jsx · barra in alto, visibile solo a chi è collegato.
-// Le voci dipendono dal ruolo (pagine da docs/01-interfaccia.md, alcune arrivano nei task successivi).
+// Le voci dipendono dal ruolo (pagine descritte in docs/01-interfaccia.md).
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import PulsanteTema from '@/components/PulsanteTema';
