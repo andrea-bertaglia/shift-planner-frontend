@@ -16,3 +16,9 @@ export function modificaTurno(id, dati) {
 export function eliminaTurno(id) {
   return richiesta(`/turni/${id}`, { metodo: 'DELETE' });
 }
+
+// I turni pubblicati del dipendente collegato, dal lunedì della settimana corrente, già in ordine di inizio.
+// Il backend riconosce il dipendente dal token: non serve inviare il suo id.
+export function mieiTurni() {
+  return richiesta('/me/turni');
+}

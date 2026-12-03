@@ -11,12 +11,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
 export default function PaginaLogin() {
-  const { utente, caricamento, login } = useAuth();
+  const { utente, caricamento } = useAuth();
   const router = useRouter();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [invio, setInvio] = useState(false);
-  const [errore, setErrore] = useState(null);
 
   // Già collegato → alla propria pagina iniziale.
   useEffect(() => {
@@ -24,6 +20,23 @@ export default function PaginaLogin() {
       router.replace(paginaIniziale(utente));
     }
   }, [caricamento, utente, router]);
+
+  if (caricamento || utente) {
+    return <p className="p-6 text-muted-foreground">Caricamento…</p>;
+  }
+
+  return <FormLogin />;
+}
+
+// Componente a parte: con cacheComponents Next non elimina la pagina quando si va altrove, la nasconde con i suoi stati.
+// Il form invece sparisce appena qualcuno è collegato, quindi dopo il logout riparte vuoto.
+function FormLogin() {
+  const { login } = useAuth();
+  const router = useRouter();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [invio, setInvio] = useState(false);
+  const [errore, setErrore] = useState(null);
 
   async function gestisciInvio(evento) {
     evento.preventDefault(); // niente ricarica della pagina
@@ -38,10 +51,6 @@ export default function PaginaLogin() {
       setErrore(err);
       setInvio(false);
     }
-  }
-
-  if (caricamento || utente) {
-    return <p className="p-6 text-muted-foreground">Caricamento…</p>;
   }
 
   return (
