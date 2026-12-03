@@ -28,7 +28,7 @@
   *Fatto quando:* login con entrambi gli account demo; credenziali errate mostrano il messaggio del backend; un dipendente su `/pianificazione` vede "Non hai i permessi".
 - [x] **T17b · Tema chiaro/scuro** — variabili dei colori per competenze e stati in `globals.css`, `next-themes`, `PulsanteTema` nella `Navbar` (vedi D20).
   *Fatto quando:* il pulsante cambia tema su tutte le pagine esistenti; la scelta resta dopo il ricaricamento; al primo accesso si segue il tema del sistema operativo; nessun "lampo" di tema sbagliato al caricamento.
-- [ ] **T18 · Pagine anagrafica** (US-02 … US-06) — `/competenze`, `/dipendenti`, `/dipendenti/[id]` (con indisponibilità), `/fabbisogno`.
+- [x] **T18 · Pagine anagrafica** (US-02 … US-06) — `/competenze`, `/dipendenti`, `/dipendenti/[id]` (con indisponibilità), `/fabbisogno`.
   *Fatto quando:* ogni operazione CRUD funziona e gli errori del backend (es. `MATRICOLA_GIA_USATA`) compaiono nel form.
 - [ ] **T19 · Timeline del giorno** (US-07) — `SelettoreSettimana`, `TimelineGiorno`, `RigaTimeline`, `lib/timeline.js`, ore residue, filtro per competenza, "Crea settimana". Solo visualizzazione.
   *Fatto quando:* la settimana demo mostra le barre nella posizione giusta, incluso un turno che supera la mezzanotte.
