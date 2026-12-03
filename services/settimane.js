@@ -9,3 +9,9 @@ export function dettaglioSettimana(lunedi) {
 export function creaSettimana(lunedi) {
   return richiesta('/settimane', { metodo: 'POST', corpo: { data_inizio: lunedi } });
 }
+
+// Errori possibili: SETTIMANA_CON_ERRORI (problemi bloccanti) e AVVISI_DA_CONFERMARE, entrambi con dettagli.problemi.
+// Con confermaAvvisi = true la settimana viene pubblicata anche se ci sono avvisi.
+export function pubblicaSettimana(lunedi, confermaAvvisi) {
+  return richiesta(`/settimane/${lunedi}/pubblica`, { metodo: 'POST', corpo: { conferma_avvisi: confermaAvvisi } });
+}

@@ -42,7 +42,7 @@
 
 ## Fase 5 · Priorità alta (parte frontend)
 
-- [ ] **T23-FE · Pubblicazione** (US-13) — pulsante "Pubblica" con finestra di conferma avvisi, stato della settimana. Richiede T23-BE.
+- [x] **T23-FE · Pubblicazione** (US-13) — pulsante "Pubblica" con finestra di conferma avvisi, stato della settimana. Richiede T23-BE.
 - [ ] **T24-FE · I miei turni** (US-14) — pagina `/miei-turni` responsive, etichetta "Modificato il …". Richiede T24-BE.
 
 > 🎯 **Traguardo demo:** tutta la scaletta della demo funziona.

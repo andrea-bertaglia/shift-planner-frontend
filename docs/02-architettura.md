@@ -39,6 +39,7 @@ shift-planner-frontend/
 │   ├── TabellaSettimana.jsx   # vista d'insieme: dipendenti × giorni
 │   ├── FormTurno.jsx          # mostra anche le ore residue del dipendente scelto
 │   ├── PannelloAvvisi.jsx     # problemi della settimana; il clic apre il giorno ed evidenzia turno o fascia
+│   ├── PubblicaSettimana.jsx # stato (Bozza / Pubblicata il …), pulsante "Pubblica" e conferma degli avvisi
 │   ├── FormSalva.jsx          # parte comune dei form: invio, errore del backend, Salva/Annulla
 │   ├── Campo.jsx              # etichetta + campo (o menu a tendina)
 │   ├── CampiFascia.jsx        # giorno, inizio, fine (indisponibilità e fabbisogno)
@@ -55,7 +56,7 @@ shift-planner-frontend/
 │   ├── competenze.js
 │   ├── indisponibilita.js
 │   ├── fabbisogno.js
-│   ├── settimane.js           # include pubblica()
+│   ├── settimane.js           # include pubblicaSettimana()
 │   └── turni.js
 ├── lib/
 │   ├── api.js                 # UNICO punto con fetch: base URL, token, errori → ErroreApi
