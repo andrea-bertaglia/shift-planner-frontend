@@ -1,8 +1,9 @@
 'use client';
 
-// /pianificazione · solo responsabile: i turni della settimana, un giorno alla volta (US-07).
+// /pianificazione · solo responsabile: i turni della settimana, un giorno alla volta (US-07, US-08).
 import { useState } from 'react';
 import Campo from '@/components/Campo';
+import FormTurno from '@/components/FormTurno';
 import MessaggioErrore from '@/components/MessaggioErrore';
 import ProteggiPagina from '@/components/ProteggiPagina';
 import SelettoreSettimana from '@/components/SelettoreSettimana';
@@ -56,31 +57,51 @@ async function caricaPianificazione(lunedi) {
 
 function Settimana({ lunedi, giorno, competenzaId, onCambiaCompetenza }) {
   const { dati, errore, ricarica } = useDati(caricaPianificazione, lunedi);
+  // Quale form è aperto: null = nessuno, 'nuovo' = creazione, un turno = modifica di quel turno.
+  const [formAperto, setFormAperto] = useState(null);
 
   if (errore?.codice === 'SETTIMANA_NON_TROVATA') {
     return <SettimanaMancante lunedi={lunedi} messaggio={errore.messaggio} onCreata={ricarica} />;
   }
-  if (errore) return <MessaggioErrore errore={errore} />;
+  if (errore && !dati) return <MessaggioErrore errore={errore} />;
   if (!dati) return <p className="text-muted-foreground">Caricamento…</p>;
 
   const opzioni = dati.competenze.map((competenza) => ({ valore: competenza.id, testo: competenza.nome }));
+  const data = aggiungiGiorni(lunedi, giorno);
 
   return (
     <>
-      <div className="w-48">
-        <Campo
-          etichetta="Filtra per competenza"
-          opzioni={[{ valore: '', testo: 'Tutte' }, ...opzioni]}
-          value={competenzaId ?? ''}
-          onChange={(evento) => onCambiaCompetenza(evento.target.value ? Number(evento.target.value) : null)}
-        />
+      {/* Se fallisce solo l'aggiornamento dopo un salvataggio, la timeline resta visibile sotto l'errore. */}
+      <MessaggioErrore errore={errore} />
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="w-48">
+          <Campo
+            etichetta="Filtra per competenza"
+            opzioni={[{ valore: '', testo: 'Tutte' }, ...opzioni]}
+            value={competenzaId ?? ''}
+            onChange={(evento) => onCambiaCompetenza(evento.target.value ? Number(evento.target.value) : null)}
+          />
+        </div>
+        <Button onClick={() => setFormAperto('nuovo')}>Nuovo turno</Button>
       </div>
       <TimelineGiorno
-        data={aggiungiGiorni(lunedi, giorno)}
+        data={data}
         settimana={dati.settimana}
         dipendenti={dati.dipendenti}
         competenzaId={competenzaId}
+        onApriTurno={setFormAperto}
       />
+      {formAperto && (
+        <FormTurno
+          turno={formAperto === 'nuovo' ? null : formAperto}
+          data={data}
+          settimana={dati.settimana}
+          dipendenti={dati.dipendenti}
+          competenze={dati.competenze}
+          onSalvato={ricarica}
+          onChiudi={() => setFormAperto(null)}
+        />
+      )}
     </>
   );
 }

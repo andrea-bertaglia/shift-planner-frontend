@@ -6,7 +6,7 @@ import { coloreCompetenza } from '@/lib/colori';
 import { inOraItaliana } from '@/lib/date';
 import { dividiInCorsie, percentuale } from '@/lib/timeline';
 
-export default function RigaTimeline({ intestazione, turni, problemi }) {
+export default function RigaTimeline({ intestazione, turni, problemi, onApriTurno }) {
   return (
     <RigaAsse intestazione={intestazione}>
       {dividiInCorsie(turni).map((corsia) => (
@@ -16,6 +16,7 @@ export default function RigaTimeline({ intestazione, turni, problemi }) {
               key={barra.turno.id}
               barra={barra}
               problemi={problemi.filter((problema) => problema.turno_id === barra.turno.id)}
+              onApri={() => onApriTurno(barra.turno)}
             />
           ))}
         </div>
@@ -24,28 +25,31 @@ export default function RigaTimeline({ intestazione, turni, problemi }) {
   );
 }
 
-function BarraTurno({ barra, problemi }) {
+function BarraTurno({ barra, problemi, onApri }) {
   const { turno, inizio, fine, iniziaPrima, finisceDopo } = barra;
   const orario = `${inOraItaliana(turno.inizio).ora}–${inOraItaliana(turno.fine).ora}`;
   const messaggi = problemi.map((problema) => problema.messaggio);
   const conAvvisi = problemi.length > 0;
 
   return (
-    <div
+    // Un <button> e non un <div>: si raggiunge con Tab e si apre con Invio, senza altro codice.
+    <button
+      type="button"
+      onClick={onApri}
       // Passando il mouse si leggono orario, competenza e avvisi, anche se la barra è stretta.
       title={[`${orario} ${turno.competenza.nome}`, ...messaggi].join('\n')}
-      className={`absolute inset-y-1 overflow-hidden rounded-md px-1 py-0.5 text-xs ${coloreCompetenza(turno.competenza.id)} ${
+      className={`absolute inset-y-1 cursor-pointer overflow-hidden rounded-md px-1 py-0.5 text-left text-xs outline-none focus-visible:ring-3 focus-visible:ring-ring ${coloreCompetenza(turno.competenza.id)} ${
         conAvvisi ? 'border-2 border-avviso-foreground' : 'border border-current'
       }`}
       style={{ left: `${percentuale(inizio)}%`, width: `${percentuale(fine) - percentuale(inizio)}%` }}
     >
-      <div className="truncate font-medium">{orario}</div>
-      <div className="flex items-center gap-1">
+      <span className="block truncate font-medium">{orario}</span>
+      <span className="flex items-center gap-1">
         {conAvvisi && <TriangleAlert className="size-3.5 shrink-0" aria-label="Con avvisi" />}
         {iniziaPrima && <ArrowLeft className="size-3.5 shrink-0" aria-label="Inizia prima delle 06:00" />}
         <span className="truncate">{turno.competenza.nome}</span>
         {finisceDopo && <ArrowRight className="ml-auto size-3.5 shrink-0" aria-label="Finisce dopo le 02:00" />}
-      </div>
-    </div>
+      </span>
+    </button>
   );
 }
