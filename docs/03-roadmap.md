@@ -50,7 +50,7 @@
 ## Fase 6 · Rifinitura
 
 - [x] **T25-FE · Pulizia** — README aggiornato, nessun `console.log` di debug, lint e build puliti.
-- [ ] **T26-FE · Prova generale** — clonare entrambe le repository in una cartella nuova e avviare tutto seguendo solo i README.
+- [x] **T26-FE · Prova generale** — clonare entrambe le repository in una cartella nuova e avviare tutto seguendo solo i README.
 
 ## Estensioni (parte frontend)
 

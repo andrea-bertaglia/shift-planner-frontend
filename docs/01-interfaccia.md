@@ -86,6 +86,9 @@ Turni pubblicati del dipendente collegato, dal lunedì della settimana in corso,
 
 ## Demo finale (scaletta)
 
+Prima della demo la settimana in corso deve contenere i turni di prova, in bozza. Se non è così, rilanciare `python seed.py`
+nel backend (cancella tutti i dati e li ricrea).
+
 1. Login come responsabile (`responsabile@demo.it`).
 2. Aprire la settimana di demo (già popolata dal seed) sulla timeline del lunedì.
 3. Creare un turno valido → salvato, residuo ore aggiornato.
