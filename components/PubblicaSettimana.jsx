@@ -15,7 +15,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
-import { formattaData, inOraItaliana } from '@/lib/date';
+import { formattaData, scriviDataOra } from '@/lib/date';
 import { pubblicaSettimana } from '@/services/settimane';
 
 export default function PubblicaSettimana({ settimana, onAggiorna }) {
@@ -122,10 +122,4 @@ export default function PubblicaSettimana({ settimana, onAggiorna }) {
       </AlertDialog>
     </section>
   );
-}
-
-// scriviDataOra('2026-12-07T09:00:00+01:00')  →  '07/12/2026 alle 09:00'
-function scriviDataOra(istante) {
-  const { data, ora } = inOraItaliana(istante);
-  return `${formattaData(data)}/${data.slice(0, 4)} alle ${ora}`;
 }

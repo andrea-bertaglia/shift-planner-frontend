@@ -76,6 +76,13 @@ degli avvisi; confermando si rimanda la richiesta con `conferma_avvisi: true`. L
 - Una settimana pubblicata resta modificabile: una riga dice quanti turni sono stati aggiunti o modificati dopo la
   pubblicazione (quelli eliminati non si contano). "Pubblica di nuovo" aggiorna data e ora e azzera il conteggio.
 
+## I miei turni
+
+Turni pubblicati del dipendente collegato, dal lunedì della settimana in corso, raggruppati per giorno. Il giorno di oggi ha l'etichetta "Oggi".
+
+- Un turno che supera la mezzanotte sta nel giorno in cui inizia, con la scritta "Finisce il giorno dopo (giovedì 04/03)".
+- Un turno modificato dopo la pubblicazione ha l'etichetta "Modificato il 03/12/2026 alle 16:17".
+
 ## Demo finale (scaletta)
 
 1. Login come responsabile (`responsabile@demo.it`).
