@@ -35,3 +35,9 @@ in CSS (l'utente non potrebbe scegliere).
 Colori delle competenze (T19): sei colori generici assegnati in base all'`id`, perché le competenze le crea il responsabile.
 Rinominare una competenza non ne cambia il colore; oltre sei i colori si ripetono, ma il nome è sempre scritto sulla barra.
 Scartato: una variabile per nome (`cassa`, `cucina`, `sala`), che lascerebbe senza colore le competenze nuove o rinominate.
+
+<a id="d21"></a>
+**D21 · Toast con `sonner`**
+È il componente indicato da shadcn/ui per i messaggi brevi ("Turno salvato"): si chiama `toast(...)` da qualunque punto
+e il messaggio resta visibile anche dopo la chiusura del pannello. Segue il tema scelto con `next-themes`.
+Scartato: toast scritti a mano (coda, tempi e accessibilità da gestire).

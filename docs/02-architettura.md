@@ -85,8 +85,8 @@ le mostra soltanto. Unico calcolo lato client: nel form, `residuo − durata del
 
 ```
 FormTurno  →  services/turni.creaTurno(dati)  →  lib/api.js  POST /turni
-   ├─ 201 → toast "Turno salvato" (+ avvisi) → ricarica GET /settimane/{data}
-   └─ ErroreApi codice TURNO_NON_VALIDO → mostra errore.messaggio e i dettagli.problemi nel form
+   ├─ 201 → ricarica GET /settimane/{data} → chiude il pannello → toast "Turno salvato" (+ avvisi)
+   └─ ErroreApi codice TURNO_NON_VALIDO → errore.messaggio nel form (contiene già tutti i problemi); i dati restano
 ```
 
 ## Autenticazione

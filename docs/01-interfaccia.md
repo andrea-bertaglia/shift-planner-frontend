@@ -47,6 +47,8 @@ controlla in una vista settimanale; il **dipendente** consulta i propri turni pu
 
 Campi: giorno, ora inizio, ora fine, competenza, dipendente (facoltativo). Scelto il dipendente, il form mostra le
 ore residue e, se la durata del turno le supera, il suggerimento "Mario Rossi ha 3 h residue, questo turno è di 4 h".
+Se l'ora di fine è minore di quella di inizio il turno finisce il giorno dopo (22:00 → 02:00): il form lo scrive, insieme alla durata.
+Si possono scegliere solo i dipendenti attivi; se il turno è già assegnato a uno disattivato, il form lo mostra come "(inattivo)".
 Gli errori bloccanti restituiti dal backend compaiono nel form; gli avvisi in un toast e nel pannello avvisi.
 
 ## Pubblicazione

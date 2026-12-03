@@ -3,6 +3,7 @@ import { ThemeProvider } from 'next-themes';
 import './globals.css';
 import { AuthProvider } from '@/context/AuthContext';
 import Navbar from '@/components/Navbar';
+import { Toaster } from '@/components/ui/sonner';
 
 // Font caricati da next/font; le variabili CSS sono usate da Tailwind/shadcn in globals.css.
 const geistSans = Geist({
@@ -37,6 +38,7 @@ export default function RootLayout({ children }) {
             <Navbar />
             {children}
           </AuthProvider>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

@@ -1,12 +1,13 @@
 // components/TimelineGiorno.jsx · i turni di un giorno: asse orario, una riga per dipendente e "Da assegnare".
 // data = "2026-12-07"; competenzaId = null mostra tutti i dipendenti.
+// onApriTurno(turno) viene chiamata al clic su una barra.
 import RigaAsse from '@/components/RigaAsse';
 import RigaTimeline from '@/components/RigaTimeline';
 import StatoDipendente from '@/components/StatoDipendente';
 import { inOraItaliana } from '@/lib/date';
 import { percentuale, TACCHE } from '@/lib/timeline';
 
-export default function TimelineGiorno({ data, settimana, dipendenti, competenzaId }) {
+export default function TimelineGiorno({ data, settimana, dipendenti, competenzaId, onApriTurno }) {
   const { turni, problemi, riepilogo_ore } = settimana;
   // Un turno compare solo nel giorno in cui inizia, anche se finisce dopo mezzanotte.
   const turniDelGiorno = turni.filter((turno) => inOraItaliana(turno.inizio).data === data);
@@ -47,6 +48,7 @@ export default function TimelineGiorno({ data, settimana, dipendenti, competenza
             intestazione={<IntestazioneDipendente ore={ore} attivo={dipendente?.attivo ?? true} />}
             turni={turni}
             problemi={problemi}
+            onApriTurno={onApriTurno}
           />
         ))}
 
@@ -54,6 +56,7 @@ export default function TimelineGiorno({ data, settimana, dipendenti, competenza
           intestazione={<span className="font-medium">Da assegnare</span>}
           turni={turniDelGiorno.filter((turno) => !turno.dipendente)}
           problemi={problemi}
+          onApriTurno={onApriTurno}
         />
       </div>
     </div>
