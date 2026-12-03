@@ -5,13 +5,19 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  /* Colori nostri: ogni variabile diventa una classe, es. --cassa → bg-cassa */
-  --color-cassa: var(--cassa);
-  --color-cassa-foreground: var(--cassa-foreground);
-  --color-cucina: var(--cucina);
-  --color-cucina-foreground: var(--cucina-foreground);
-  --color-sala: var(--sala);
-  --color-sala-foreground: var(--sala-foreground);
+  /* Colori nostri: ogni variabile diventa una classe, es. --avviso → bg-avviso */
+  --color-competenza-1: var(--competenza-1);
+  --color-competenza-1-foreground: var(--competenza-1-foreground);
+  --color-competenza-2: var(--competenza-2);
+  --color-competenza-2-foreground: var(--competenza-2-foreground);
+  --color-competenza-3: var(--competenza-3);
+  --color-competenza-3-foreground: var(--competenza-3-foreground);
+  --color-competenza-4: var(--competenza-4);
+  --color-competenza-4-foreground: var(--competenza-4-foreground);
+  --color-competenza-5: var(--competenza-5);
+  --color-competenza-5-foreground: var(--competenza-5-foreground);
+  --color-competenza-6: var(--competenza-6);
+  --color-competenza-6-foreground: var(--competenza-6-foreground);
   --color-avviso: var(--avviso);
   --color-avviso-foreground: var(--avviso-foreground);
   --color-errore: var(--errore);
@@ -99,13 +105,19 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 
-  /* Competenze: sfondo + testo */
-  --cassa: oklch(0.92 0.035 255);
-  --cassa-foreground: oklch(0.42 0.12 260);
-  --cucina: oklch(0.91 0.05 300);
-  --cucina-foreground: oklch(0.42 0.15 300);
-  --sala: oklch(0.92 0.05 190);
-  --sala-foreground: oklch(0.42 0.07 195);
+  /* Competenze: sfondo + testo. Il colore si sceglie in base all'id (lib/colori.js) */
+  --competenza-1: oklch(0.88 0.055 255); /* blu */
+  --competenza-1-foreground: oklch(0.4 0.12 260);
+  --competenza-2: oklch(0.87 0.07 305); /* viola */
+  --competenza-2-foreground: oklch(0.4 0.15 300);
+  --competenza-3: oklch(0.9 0.07 188); /* verde acqua */
+  --competenza-3-foreground: oklch(0.4 0.07 195);
+  --competenza-4: oklch(0.89 0.065 350); /* rosa */
+  --competenza-4-foreground: oklch(0.4 0.14 350);
+  --competenza-5: oklch(0.87 0.065 50); /* arancione */
+  --competenza-5-foreground: oklch(0.4 0.09 50);
+  --competenza-6: oklch(0.88 0.1 118); /* verde oliva */
+  --competenza-6-foreground: oklch(0.4 0.08 125);
 
   /* Stati: sfondo + testo */
   --avviso: oklch(0.93 0.07 85);
@@ -152,13 +164,19 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 
-  /* Competenze: sfondo + testo */
-  --cassa: oklch(0.32 0.06 255);
-  --cassa-foreground: oklch(0.88 0.055 255);
-  --cucina: oklch(0.32 0.06 300);
-  --cucina-foreground: oklch(0.88 0.06 300);
-  --sala: oklch(0.32 0.045 195);
-  --sala-foreground: oklch(0.88 0.06 190);
+  /* Competenze: sfondo + testo. Il colore si sceglie in base all'id (lib/colori.js) */
+  --competenza-1: oklch(0.35 0.085 255); /* blu */
+  --competenza-1-foreground: oklch(0.91 0.04 255);
+  --competenza-2: oklch(0.35 0.1 303); /* viola */
+  --competenza-2-foreground: oklch(0.91 0.045 303);
+  --competenza-3: oklch(0.37 0.06 192); /* verde acqua */
+  --competenza-3-foreground: oklch(0.92 0.055 190);
+  --competenza-4: oklch(0.36 0.1 350); /* rosa */
+  --competenza-4-foreground: oklch(0.91 0.05 350);
+  --competenza-5: oklch(0.4 0.08 50); /* arancione */
+  --competenza-5-foreground: oklch(0.92 0.05 60);
+  --competenza-6: oklch(0.39 0.075 120); /* verde oliva */
+  --competenza-6-foreground: oklch(0.92 0.08 120);
 
   /* Stati: sfondo + testo */
   --avviso: oklch(0.33 0.05 75);

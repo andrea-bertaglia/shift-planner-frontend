@@ -21,9 +21,10 @@ Termini di dominio in italiano, come nel glossario del backend (**competenza**, 
 - Stili solo con Tailwind e componenti shadcn/ui; niente CSS sparso.
 - **Colori solo tramite le variabili del tema** (`app/globals.css`), mai scritti a mano nei componenti (no `bg-white`, `text-red-600`, `#fff`):
   - classi semantiche di shadcn: `bg-background`, `text-foreground`, `border`, `bg-muted`, `text-muted-foreground`…
-  - variabili nostre, sempre in coppia sfondo + testo: competenze `bg-cassa text-cassa-foreground` (anche `cucina`, `sala`),
+  - variabili nostre, sempre in coppia sfondo + testo: competenze tramite `coloreCompetenza(id)` di `lib/colori.js` (variabili `--competenza-1` … `--competenza-6`),
     stati `bg-avviso text-avviso-foreground` (anche `errore`, `ok`), `tratteggio-indisponibile text-indisponibile-foreground` per le indisponibilità.
   - un colore nuovo si aggiunge con il valore chiaro in `:root` e quello scuro in `.dark`, contrasto testo/sfondo almeno 4.5:1.
+  - le classi Tailwind si scrivono per intero: `` `bg-competenza-${n}` `` non viene generata.
 - Date mostrate sempre in formato italiano tramite `lib/date.js` (`lun 07/12`, `09:00`).
 
 - Linguaggio: JavaScript (`.jsx` / `.js`), niente TypeScript.

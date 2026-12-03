@@ -1,0 +1,51 @@
+// components/RigaTimeline.jsx · una riga della timeline: intestazione e barre dei turni di un giorno.
+// `problemi` sono quelli di tutta la settimana: ogni barra mostra solo i propri.
+import { ArrowLeft, ArrowRight, TriangleAlert } from 'lucide-react';
+import RigaAsse from '@/components/RigaAsse';
+import { coloreCompetenza } from '@/lib/colori';
+import { inOraItaliana } from '@/lib/date';
+import { dividiInCorsie, percentuale } from '@/lib/timeline';
+
+export default function RigaTimeline({ intestazione, turni, problemi }) {
+  return (
+    <RigaAsse intestazione={intestazione}>
+      {dividiInCorsie(turni).map((corsia) => (
+        <div key={corsia[0].turno.id} className="relative h-12">
+          {corsia.map((barra) => (
+            <BarraTurno
+              key={barra.turno.id}
+              barra={barra}
+              problemi={problemi.filter((problema) => problema.turno_id === barra.turno.id)}
+            />
+          ))}
+        </div>
+      ))}
+    </RigaAsse>
+  );
+}
+
+function BarraTurno({ barra, problemi }) {
+  const { turno, inizio, fine, iniziaPrima, finisceDopo } = barra;
+  const orario = `${inOraItaliana(turno.inizio).ora}–${inOraItaliana(turno.fine).ora}`;
+  const messaggi = problemi.map((problema) => problema.messaggio);
+  const conAvvisi = problemi.length > 0;
+
+  return (
+    <div
+      // Passando il mouse si leggono orario, competenza e avvisi, anche se la barra è stretta.
+      title={[`${orario} ${turno.competenza.nome}`, ...messaggi].join('\n')}
+      className={`absolute inset-y-1 overflow-hidden rounded-md px-1 py-0.5 text-xs ${coloreCompetenza(turno.competenza.id)} ${
+        conAvvisi ? 'border-2 border-avviso-foreground' : 'border border-current'
+      }`}
+      style={{ left: `${percentuale(inizio)}%`, width: `${percentuale(fine) - percentuale(inizio)}%` }}
+    >
+      <div className="truncate font-medium">{orario}</div>
+      <div className="flex items-center gap-1">
+        {conAvvisi && <TriangleAlert className="size-3.5 shrink-0" aria-label="Con avvisi" />}
+        {iniziaPrima && <ArrowLeft className="size-3.5 shrink-0" aria-label="Inizia prima delle 06:00" />}
+        <span className="truncate">{turno.competenza.nome}</span>
+        {finisceDopo && <ArrowRight className="ml-auto size-3.5 shrink-0" aria-label="Finisce dopo le 02:00" />}
+      </div>
+    </div>
+  );
+}

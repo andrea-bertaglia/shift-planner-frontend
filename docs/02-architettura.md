@@ -33,7 +33,8 @@ shift-planner-frontend/
 │   ├── MessaggioErrore.jsx    # mostra errore.messaggio
 │   ├── SelettoreSettimana.jsx # ← settimana →  e schede Lun … Dom / Settimana
 │   ├── TimelineGiorno.jsx     # asse orario + una RigaTimeline per dipendente + righe di copertura
-│   ├── RigaTimeline.jsx       # nome, ore residue, barre dei turni
+│   ├── RigaTimeline.jsx       # intestazione e barre dei turni
+│   ├── RigaAsse.jsx           # struttura di ogni riga: intestazione a sinistra, asse con le tacche a destra
 │   ├── RigaCopertura.jsx      # fasce sotto fabbisogno di una competenza
 │   ├── TabellaSettimana.jsx   # vista d'insieme: dipendenti × giorni
 │   ├── FormTurno.jsx          # mostra anche le ore residue del dipendente scelto
@@ -61,6 +62,7 @@ shift-planner-frontend/
 │   ├── useDati.js             # hook: carica i dati di una pagina e li ricarica dopo una modifica
 │   ├── date.js                # formattazione date/ore in it-IT, calcolo lunedì, ecc.
 │   ├── timeline.js            # converte un orario in posizione (%) sull'asse della timeline
+│   ├── colori.js              # colore di una competenza in base al suo id
 │   └── utils.js               # cn() di shadcn
 ├── public/
 ├── .env.example               # NEXT_PUBLIC_API_URL=http://localhost:8000
@@ -72,7 +74,10 @@ shift-planner-frontend/
 **Timeline:** costruita a mano, senza librerie di calendario. Ogni riga è un `div` con `position: relative`;
 ogni turno è un `div` con `position: absolute` e `left`/`width` in percentuale, calcolati da `lib/timeline.js`
 sull'asse 06:00 → 02:00 del giorno dopo (20 ore, costanti `ORA_INIZIO_ASSE` e `ORA_FINE_ASSE`).
-Un turno compare nel giorno in cui inizia; se finisce oltre la fine dell'asse viene tagliato con il simbolo "→".
+Un turno compare nel giorno in cui inizia, anche se finisce dopo mezzanotte. Se esce dall'asse la barra si ferma al bordo
+con un simbolo e l'orario scritto resta quello vero: "→" se finisce dopo le 02:00, "←" se inizia prima delle 06:00.
+Una barra con "←" è larga almeno 2 ore, così anche un turno 01:00–05:00, tutto fuori dall'asse, si vede.
+Turni contemporanei nella stessa riga (es. due "Da assegnare") vanno su corsie diverse, una sotto l'altra.
 Le ore residue e la copertura arrivano già calcolate dal backend (`riepilogo_ore`, `copertura`): il frontend
 le mostra soltanto. Unico calcolo lato client: nel form, `residuo − durata del turno` per il suggerimento di US-08.
 
@@ -94,7 +99,7 @@ FormTurno  →  services/turni.creaTurno(dati)  →  lib/api.js  POST /turni
 ## Tema chiaro/scuro
 
 - **Variabili:** `app/globals.css`. Ogni colore ha il valore chiaro in `:root` e quello scuro in `.dark`;
-  il blocco `@theme inline` le trasforma in classi Tailwind (`--cassa` → `bg-cassa`).
+  il blocco `@theme inline` le trasforma in classi Tailwind (`--avviso` → `bg-avviso`).
 - **Provider:** `ThemeProvider` di `next-themes` in `app/layout.jsx`. Mette o toglie la classe `dark` su `<html>`
   e salva la scelta in `localStorage` (chiave `theme`); senza una scelta salvata segue il sistema operativo.
 - **Pulsante:** `components/PulsanteTema.jsx`, dentro la `Navbar`. In `/login` la Navbar non c'è: il tema si applica, ma non si cambia.
