@@ -38,7 +38,14 @@ shift-planner-frontend/
 │   ├── TabellaSettimana.jsx   # vista d'insieme: dipendenti × giorni
 │   ├── FormTurno.jsx          # mostra anche le ore residue del dipendente scelto
 │   ├── PannelloAvvisi.jsx
-│   └── FormDipendente.jsx
+│   ├── FormSalva.jsx          # parte comune dei form: invio, errore del backend, Salva/Annulla
+│   ├── Campo.jsx              # etichetta + campo (o menu a tendina)
+│   ├── CampiFascia.jsx        # giorno, inizio, fine (indisponibilità e fabbisogno)
+│   ├── FormDipendente.jsx
+│   ├── StatoDipendente.jsx    # etichetta Attivo/Inattivo
+│   ├── Indisponibilita.jsx    # fasce di indisponibilità di un dipendente
+│   ├── RigaElenco.jsx         # riga con Modifica ed Elimina
+│   └── PulsanteConferma.jsx   # chiede conferma prima di agire
 ├── context/
 │   └── AuthContext.jsx        # utente, token, login(), logout(); salva il token in localStorage
 ├── services/                  # una funzione per ogni rotta del backend
@@ -51,6 +58,7 @@ shift-planner-frontend/
 │   └── turni.js
 ├── lib/
 │   ├── api.js                 # UNICO punto con fetch: base URL, token, errori → ErroreApi
+│   ├── useDati.js             # hook: carica i dati di una pagina e li ricarica dopo una modifica
 │   ├── date.js                # formattazione date/ore in it-IT, calcolo lunedì, ecc.
 │   ├── timeline.js            # converte un orario in posizione (%) sull'asse della timeline
 │   └── utils.js               # cn() di shadcn
