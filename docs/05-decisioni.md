@@ -23,3 +23,11 @@ in produzione si userebbe un cookie `HttpOnly`. Scartato per ora: cookie (CORS e
 <a id="d16"></a>
 **D16 · Due repository: `shift-planner-backend` e `shift-planner-frontend`**
 Ognuna ha la propria documentazione e rimanda all'altra. Il contratto delle API sta nel backend; il frontend lo consuma.
+
+<a id="d20"></a>
+**D20 · Tema chiaro/scuro con `next-themes`**
+È la soluzione indicata da shadcn/ui per Next.js: mette la classe `dark` su `<html>`, ricorda la scelta in `localStorage`,
+al primo accesso segue il sistema operativo e applica il tema prima che la pagina venga disegnata (nessun "lampo").
+I colori stanno tutti in `globals.css`, con un valore chiaro e uno scuro per ogni variabile.
+Scartato: gestione a mano con uno script nostro (più codice delicato da scrivere e spiegare); solo `prefers-color-scheme`
+in CSS (l'utente non potrebbe scegliere).

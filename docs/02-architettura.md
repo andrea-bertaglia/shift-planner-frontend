@@ -14,9 +14,10 @@
 ```
 shift-planner-frontend/
 ├── app/                       # App Router di Next.js
-│   ├── layout.jsx             # html, font, <AuthProvider>, <Toaster>
-│   ├── globals.css            # Tailwind
+│   ├── layout.jsx             # html, font, <ThemeProvider>, <AuthProvider>, <Toaster>
+│   ├── globals.css            # Tailwind e variabili dei colori (chiaro in :root, scuro in .dark)
 │   ├── page.jsx               # "/" → reindirizza in base al ruolo (o a /login)
+│   ├── not-found.jsx          # pagina 404, segue il tema scelto
 │   ├── login/page.jsx
 │   ├── pianificazione/page.jsx    # responsabile: timeline dei giorni + vista settimanale + avvisi
 │   ├── dipendenti/page.jsx        # responsabile: elenco
@@ -27,6 +28,7 @@ shift-planner-frontend/
 ├── components/
 │   ├── ui/                    # componenti shadcn/ui (generati, non si modificano a mano)
 │   ├── Navbar.jsx             # voci diverse per responsabile e dipendente, logout
+│   ├── PulsanteTema.jsx       # sole/luna nella Navbar: passa da tema chiaro a scuro
 │   ├── ProteggiPagina.jsx     # mostra la pagina solo se loggato e con il ruolo giusto
 │   ├── MessaggioErrore.jsx    # mostra errore.messaggio
 │   ├── SelettoreSettimana.jsx # ← settimana →  e schede Lun … Dom / Settimana
@@ -80,6 +82,14 @@ FormTurno  →  services/turni.creaTurno(dati)  →  lib/api.js  POST /turni
 - `lib/api.js` aggiunge `Authorization: Bearer <token>` a ogni richiesta.
 - All'avvio `AuthContext` legge il token e chiama `GET /me`; se fallisce, logout.
 - `ProteggiPagina` riceve il ruolo richiesto: non autenticato → `/login`; ruolo sbagliato → messaggio "Non hai i permessi per questa pagina".
+
+## Tema chiaro/scuro
+
+- **Variabili:** `app/globals.css`. Ogni colore ha il valore chiaro in `:root` e quello scuro in `.dark`;
+  il blocco `@theme inline` le trasforma in classi Tailwind (`--cassa` → `bg-cassa`).
+- **Provider:** `ThemeProvider` di `next-themes` in `app/layout.jsx`. Mette o toglie la classe `dark` su `<html>`
+  e salva la scelta in `localStorage` (chiave `theme`); senza una scelta salvata segue il sistema operativo.
+- **Pulsante:** `components/PulsanteTema.jsx`, dentro la `Navbar`. In `/login` la Navbar non c'è: il tema si applica, ma non si cambia.
 
 ## Gestione degli errori
 

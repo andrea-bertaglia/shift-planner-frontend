@@ -19,6 +19,11 @@ Termini di dominio in italiano, come nel glossario del backend (**competenza**, 
 - Tutte le chiamate al backend passano da `services/` → `lib/api.js`. Mai `fetch` dentro un componente.
 - Ogni pagina gestisce tre stati: **caricamento**, **errore** (`MessaggioErrore`), **dati**.
 - Stili solo con Tailwind e componenti shadcn/ui; niente CSS sparso.
+- **Colori solo tramite le variabili del tema** (`app/globals.css`), mai scritti a mano nei componenti (no `bg-white`, `text-red-600`, `#fff`):
+  - classi semantiche di shadcn: `bg-background`, `text-foreground`, `border`, `bg-muted`, `text-muted-foreground`…
+  - variabili nostre, sempre in coppia sfondo + testo: competenze `bg-cassa text-cassa-foreground` (anche `cucina`, `sala`),
+    stati `bg-avviso text-avviso-foreground` (anche `errore`, `ok`), `tratteggio-indisponibile text-indisponibile-foreground` per le indisponibilità.
+  - un colore nuovo si aggiunge con il valore chiaro in `:root` e quello scuro in `.dark`, contrasto testo/sfondo almeno 4.5:1.
 - Date mostrate sempre in formato italiano tramite `lib/date.js` (`lun 07/12`, `09:00`).
 
 - Linguaggio: JavaScript (`.jsx` / `.js`), niente TypeScript.
