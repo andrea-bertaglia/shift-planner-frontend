@@ -4,12 +4,12 @@ import { ArrowLeft, ArrowRight, TriangleAlert } from 'lucide-react';
 import RigaAsse from '@/components/RigaAsse';
 import { coloreCompetenza } from '@/lib/colori';
 import { inOraItaliana } from '@/lib/date';
-import { dividiInCorsie, percentuale } from '@/lib/timeline';
+import { barraDelTurno, dividiInCorsie, stileBarra } from '@/lib/timeline';
 
 export default function RigaTimeline({ intestazione, turni, problemi, onApriTurno }) {
   return (
     <RigaAsse intestazione={intestazione}>
-      {dividiInCorsie(turni).map((corsia) => (
+      {dividiInCorsie(turni.map(barraDelTurno)).map((corsia) => (
         <div key={corsia[0].turno.id} className="relative h-12">
           {corsia.map((barra) => (
             <BarraTurno
@@ -26,7 +26,7 @@ export default function RigaTimeline({ intestazione, turni, problemi, onApriTurn
 }
 
 function BarraTurno({ barra, problemi, onApri }) {
-  const { turno, inizio, fine, iniziaPrima, finisceDopo } = barra;
+  const { turno, iniziaPrima, finisceDopo } = barra;
   const orario = `${inOraItaliana(turno.inizio).ora}–${inOraItaliana(turno.fine).ora}`;
   const messaggi = problemi.map((problema) => problema.messaggio);
   const conAvvisi = problemi.length > 0;
@@ -35,13 +35,14 @@ function BarraTurno({ barra, problemi, onApri }) {
     // Un <button> e non un <div>: si raggiunge con Tab e si apre con Invio, senza altro codice.
     <button
       type="button"
+      id={`turno-${turno.id}`} // lo cerca il pannello avvisi (vedi idElemento in lib/timeline.js)
       onClick={onApri}
       // Passando il mouse si leggono orario, competenza e avvisi, anche se la barra è stretta.
       title={[`${orario} ${turno.competenza.nome}`, ...messaggi].join('\n')}
-      className={`absolute inset-y-1 cursor-pointer overflow-hidden rounded-md px-1 py-0.5 text-left text-xs outline-none focus-visible:ring-3 focus-visible:ring-ring ${coloreCompetenza(turno.competenza.id)} ${
+      className={`absolute inset-y-1 cursor-pointer overflow-hidden rounded-md px-1 py-0.5 text-left text-xs outline-none focus:z-1 focus:ring-3 focus:ring-foreground ${coloreCompetenza(turno.competenza.id)} ${
         conAvvisi ? 'border-2 border-avviso-foreground' : 'border border-current'
       }`}
-      style={{ left: `${percentuale(inizio)}%`, width: `${percentuale(fine) - percentuale(inizio)}%` }}
+      style={stileBarra(barra)}
     >
       <span className="block truncate font-medium">{orario}</span>
       <span className="flex items-center gap-1">

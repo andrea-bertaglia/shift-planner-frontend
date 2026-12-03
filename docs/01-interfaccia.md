@@ -34,8 +34,18 @@ controlla in una vista settimanale; il **dipendente** consulta i propri turni pu
 - Riga "Da assegnare" per i turni senza dipendente.
 - Un dipendente disattivato resta visibile, con l'etichetta "Inattivo", nelle settimane in cui ha ancora turni.
 - In fondo, una riga di copertura per ogni competenza con fabbisogno: le fasce sotto il minimo sono
-  evidenziate con l'indicazione "presenti/minimo" (es. "Cucina 1/2").
+  evidenziate con orario e indicazione "presenti/minimo" (es. "Cucina 1/2"); se non ce ne sono la riga dice "Coperta".
+  Il filtro per competenza non le nasconde.
 - Filtro per competenza (chi la possiede o quel giorno ha un turno di quella competenza; "Da assegnare" resta sempre visibile); clic su una barra → form del turno; pulsante "Nuovo turno" → form con il giorno già impostato.
+
+## Pianificazione: pannello avvisi
+
+Sopra la timeline, con tutti i problemi della settimana (icona, testo e colore per gravità). Cliccandone uno:
+
+- **riguarda un turno** → si apre il giorno in cui il turno inizia e la sua barra viene evidenziata, anche se il filtro
+  per competenza la nasconderebbe;
+- **copertura insufficiente** → si apre il giorno e viene evidenziata la fascia scoperta;
+- **monte ore superato** → non è cliccabile: riguarda tutta la settimana.
 
 ## Pianificazione: vista settimanale (riepilogo)
 

@@ -1,15 +1,16 @@
 'use client';
 
-// /pianificazione · solo responsabile: i turni della settimana, un giorno alla volta (US-07, US-08).
+// /pianificazione · solo responsabile: i turni della settimana, un giorno alla volta, con avvisi e copertura (US-07, US-08, US-09, US-11).
 import { useState } from 'react';
 import Campo from '@/components/Campo';
 import FormTurno from '@/components/FormTurno';
 import MessaggioErrore from '@/components/MessaggioErrore';
+import PannelloAvvisi from '@/components/PannelloAvvisi';
 import ProteggiPagina from '@/components/ProteggiPagina';
 import SelettoreSettimana from '@/components/SelettoreSettimana';
 import TimelineGiorno from '@/components/TimelineGiorno';
 import { Button } from '@/components/ui/button';
-import { aggiungiGiorni, lunediCorrente } from '@/lib/date';
+import { aggiungiGiorni, inOraItaliana, lunediCorrente, numeroGiorno } from '@/lib/date';
 import { useDati } from '@/lib/useDati';
 import { elencoCompetenze } from '@/services/competenze';
 import { elencoDipendenti } from '@/services/dipendenti';
@@ -39,6 +40,7 @@ function Pianificazione() {
         lunedi={lunedi}
         giorno={giorno}
         competenzaId={competenzaId}
+        onCambiaGiorno={setGiorno}
         onCambiaCompetenza={setCompetenzaId}
       />
     </main>
@@ -55,10 +57,12 @@ async function caricaPianificazione(lunedi) {
   return { settimana, dipendenti, competenze };
 }
 
-function Settimana({ lunedi, giorno, competenzaId, onCambiaCompetenza }) {
+function Settimana({ lunedi, giorno, competenzaId, onCambiaGiorno, onCambiaCompetenza }) {
   const { dati, errore, ricarica } = useDati(caricaPianificazione, lunedi);
   // Quale form è aperto: null = nessuno, 'nuovo' = creazione, un turno = modifica di quel turno.
   const [formAperto, setFormAperto] = useState(null);
+  // L'ultimo problema cliccato nel pannello avvisi.
+  const [problemaAperto, setProblemaAperto] = useState(null);
 
   if (errore?.codice === 'SETTIMANA_NON_TROVATA') {
     return <SettimanaMancante lunedi={lunedi} messaggio={errore.messaggio} onCreata={ricarica} />;
@@ -69,17 +73,31 @@ function Settimana({ lunedi, giorno, competenzaId, onCambiaCompetenza }) {
   const opzioni = dati.competenze.map((competenza) => ({ valore: competenza.id, testo: competenza.nome }));
   const data = aggiungiGiorni(lunedi, giorno);
 
+  function apriProblema(problema) {
+    const turno = dati.settimana.turni.find((turno) => turno.id === problema.turno_id);
+    // Un turno sta nel giorno in cui inizia; una fascia scoperta ha la sua data nei dettagli.
+    onCambiaGiorno(numeroGiorno(turno ? inOraItaliana(turno.inizio).data : problema.dettagli.data));
+    // La copia { ...problema } è un oggetto nuovo: così anche un secondo clic sullo stesso avviso ha effetto.
+    setProblemaAperto({ ...problema });
+  }
+
+  function cambiaFiltro(evento) {
+    setProblemaAperto(null); // da qui in poi decide solo il filtro
+    onCambiaCompetenza(evento.target.value ? Number(evento.target.value) : null);
+  }
+
   return (
     <>
       {/* Se fallisce solo l'aggiornamento dopo un salvataggio, la timeline resta visibile sotto l'errore. */}
       <MessaggioErrore errore={errore} />
+      <PannelloAvvisi problemi={dati.settimana.problemi} onApri={apriProblema} />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="w-48">
           <Campo
             etichetta="Filtra per competenza"
             opzioni={[{ valore: '', testo: 'Tutte' }, ...opzioni]}
             value={competenzaId ?? ''}
-            onChange={(evento) => onCambiaCompetenza(evento.target.value ? Number(evento.target.value) : null)}
+            onChange={cambiaFiltro}
           />
         </div>
         <Button onClick={() => setFormAperto('nuovo')}>Nuovo turno</Button>
@@ -89,6 +107,7 @@ function Settimana({ lunedi, giorno, competenzaId, onCambiaCompetenza }) {
         settimana={dati.settimana}
         dipendenti={dati.dipendenti}
         competenzaId={competenzaId}
+        problemaAperto={problemaAperto}
         onApriTurno={setFormAperto}
       />
       {formAperto && (
