@@ -29,11 +29,13 @@ controlla in una vista settimanale; il **dipendente** consulta i propri turni pu
 - Asse orario orizzontale dalle 06:00 alle 02:00 del giorno dopo, con tacche ogni ora.
 - Una riga per dipendente attivo: a sinistra matricola, nome e **ore residue della settimana**
   (`monte_ore − ore_pianificate`, da `riepilogo_ore` del backend), evidenziate se negative.
-- I turni sono barre posizionate sull'asse con orario e competenza; colore diverso se il turno ha avvisi.
+- I turni sono barre posizionate sull'asse con orario e competenza, colorate per competenza; se il turno ha avvisi
+  la barra ha il bordo evidenziato e un simbolo ⚠ (non solo il colore).
 - Riga "Da assegnare" per i turni senza dipendente.
+- Un dipendente disattivato resta visibile, con l'etichetta "Inattivo", nelle settimane in cui ha ancora turni.
 - In fondo, una riga di copertura per ogni competenza con fabbisogno: le fasce sotto il minimo sono
   evidenziate con l'indicazione "presenti/minimo" (es. "Cucina 1/2").
-- Filtro per competenza; clic su una barra → form del turno; pulsante "Nuovo turno" → form con il giorno già impostato.
+- Filtro per competenza (chi la possiede o quel giorno ha un turno di quella competenza; "Da assegnare" resta sempre visibile); clic su una barra → form del turno; pulsante "Nuovo turno" → form con il giorno già impostato.
 
 ## Pianificazione: vista settimanale (riepilogo)
 

@@ -31,3 +31,7 @@ al primo accesso segue il sistema operativo e applica il tema prima che la pagin
 I colori stanno tutti in `globals.css`, con un valore chiaro e uno scuro per ogni variabile.
 Scartato: gestione a mano con uno script nostro (più codice delicato da scrivere e spiegare); solo `prefers-color-scheme`
 in CSS (l'utente non potrebbe scegliere).
+
+Colori delle competenze (T19): sei colori generici assegnati in base all'`id`, perché le competenze le crea il responsabile.
+Rinominare una competenza non ne cambia il colore; oltre sei i colori si ripetono, ma il nome è sempre scritto sulla barra.
+Scartato: una variabile per nome (`cassa`, `cucina`, `sala`), che lascerebbe senza colore le competenze nuove o rinominate.

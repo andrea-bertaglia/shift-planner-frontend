@@ -30,7 +30,7 @@
   *Fatto quando:* il pulsante cambia tema su tutte le pagine esistenti; la scelta resta dopo il ricaricamento; al primo accesso si segue il tema del sistema operativo; nessun "lampo" di tema sbagliato al caricamento.
 - [x] **T18 · Pagine anagrafica** (US-02 … US-06) — `/competenze`, `/dipendenti`, `/dipendenti/[id]` (con indisponibilità), `/fabbisogno`.
   *Fatto quando:* ogni operazione CRUD funziona e gli errori del backend (es. `MATRICOLA_GIA_USATA`) compaiono nel form.
-- [ ] **T19 · Timeline del giorno** (US-07) — `SelettoreSettimana`, `TimelineGiorno`, `RigaTimeline`, `lib/timeline.js`, ore residue, filtro per competenza, "Crea settimana". Solo visualizzazione.
+- [x] **T19 · Timeline del giorno** (US-07) — `SelettoreSettimana`, `TimelineGiorno`, `RigaTimeline`, `lib/timeline.js`, ore residue, filtro per competenza, "Crea settimana". Solo visualizzazione.
   *Fatto quando:* la settimana demo mostra le barre nella posizione giusta, incluso un turno che supera la mezzanotte.
 - [ ] **T20 · Form turno** (US-08) — crea/modifica/elimina dalla timeline, ore residue nel form, errori bloccanti nel form, avvisi in toast.
   *Fatto quando:* un turno sovrapposto mostra l'errore del backend nel form; un turno oltre il residuo mostra il suggerimento e, dopo il salvataggio, l'avviso.
