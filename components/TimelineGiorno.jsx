@@ -1,14 +1,14 @@
 // components/TimelineGiorno.jsx · i turni di un giorno: asse orario, una riga per dipendente, "Da assegnare" e copertura.
 // data = "2026-12-07"; competenzaId = null mostra tutti i dipendenti.
 // onApriTurno(turno) viene chiamata al clic su una barra.
-// problemaAperto = il problema cliccato nel pannello avvisi (o null): il suo turno o la sua fascia va evidenziato.
-import { useEffect } from 'react';
+// problemaAperto = il problema cliccato nel pannello avvisi (o null): il suo turno si vede anche con il filtro attivo.
 import RigaAsse from '@/components/RigaAsse';
 import RigaCopertura from '@/components/RigaCopertura';
 import RigaTimeline from '@/components/RigaTimeline';
 import StatoDipendente from '@/components/StatoDipendente';
 import { inOraItaliana } from '@/lib/date';
-import { idElemento, percentuale, TACCHE } from '@/lib/timeline';
+import { creaRighe, rispettaFiltro } from '@/lib/righe';
+import { percentuale, TACCHE } from '@/lib/timeline';
 
 export default function TimelineGiorno({
   data,
@@ -20,32 +20,13 @@ export default function TimelineGiorno({
 }) {
   const { turni, problemi, riepilogo_ore, copertura } = settimana;
 
-  // useEffect parte dopo che React ha disegnato il giorno giusto: solo allora la barra esiste nella pagina.
-  // Il focus fa da evidenziazione (classi focus:ring…) e permette di aprire subito il turno con Invio.
-  useEffect(() => {
-    if (!problemaAperto) return;
-    const elemento = document.getElementById(idElemento(problemaAperto));
-    elemento?.scrollIntoView({ block: 'center', inline: 'start' });
-    elemento?.focus({ preventScroll: true });
-  }, [problemaAperto]);
-
   // Un turno compare solo nel giorno in cui inizia, anche se finisce dopo mezzanotte.
   const turniDelGiorno = turni.filter((turno) => inOraItaliana(turno.inizio).data === data);
 
-  // riepilogo_ore contiene i dipendenti attivi più i disattivati che hanno ancora turni nella settimana.
-  const righe = riepilogo_ore.map((ore) => ({
-    ore,
-    dipendente: dipendenti.find((dipendente) => dipendente.id === ore.dipendente_id),
-    turni: turniDelGiorno.filter((turno) => turno.dipendente?.id === ore.dipendente_id),
-  }));
-
-  // Filtro: chi ha la competenza, più chi quel giorno ha comunque un turno in quella competenza.
   // Il turno aperto dal pannello avvisi si vede sempre, qualunque sia il filtro.
-  const righeVisibili = righe.filter(
+  const righeVisibili = creaRighe(riepilogo_ore, dipendenti, turniDelGiorno).filter(
     (riga) =>
-      competenzaId === null ||
-      riga.dipendente?.competenze.some((competenza) => competenza.id === competenzaId) ||
-      riga.turni.some((turno) => turno.competenza.id === competenzaId || turno.id === problemaAperto?.turno_id),
+      rispettaFiltro(riga, competenzaId) || riga.turni.some((turno) => turno.id === problemaAperto?.turno_id),
   );
 
   // Le competenze con un fabbisogno in questo giorno. `copertura` ha una riga ogni 30 minuti:

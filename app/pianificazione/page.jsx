@@ -1,16 +1,18 @@
 'use client';
 
-// /pianificazione · solo responsabile: i turni della settimana, un giorno alla volta, con avvisi e copertura (US-07, US-08, US-09, US-11).
-import { useState } from 'react';
+// /pianificazione · solo responsabile: i turni di un giorno (timeline) o di tutta la settimana (tabella), con avvisi e copertura (US-07 … US-12).
+import { useEffect, useState } from 'react';
 import Campo from '@/components/Campo';
 import FormTurno from '@/components/FormTurno';
 import MessaggioErrore from '@/components/MessaggioErrore';
 import PannelloAvvisi from '@/components/PannelloAvvisi';
 import ProteggiPagina from '@/components/ProteggiPagina';
 import SelettoreSettimana from '@/components/SelettoreSettimana';
+import TabellaSettimana from '@/components/TabellaSettimana';
 import TimelineGiorno from '@/components/TimelineGiorno';
 import { Button } from '@/components/ui/button';
 import { aggiungiGiorni, inOraItaliana, lunediCorrente, numeroGiorno } from '@/lib/date';
+import { idElemento } from '@/lib/timeline';
 import { useDati } from '@/lib/useDati';
 import { elencoCompetenze } from '@/services/competenze';
 import { elencoDipendenti } from '@/services/dipendenti';
@@ -26,7 +28,7 @@ export default function PaginaPianificazione() {
 
 function Pianificazione() {
   const [lunedi, setLunedi] = useState(lunediCorrente);
-  const [giorno, setGiorno] = useState(0); // 0 = lunedì … 6 = domenica
+  const [giorno, setGiorno] = useState(0); // 0 = lunedì … 6 = domenica, null = scheda "Settimana"
   const [competenzaId, setCompetenzaId] = useState(null); // filtro delle righe: null = tutte
 
   return (
@@ -64,6 +66,16 @@ function Settimana({ lunedi, giorno, competenzaId, onCambiaGiorno, onCambiaCompe
   // L'ultimo problema cliccato nel pannello avvisi.
   const [problemaAperto, setProblemaAperto] = useState(null);
 
+  // useEffect parte dopo che React ha disegnato il giorno giusto: solo allora la barra esiste nella pagina.
+  // Il focus fa da evidenziazione (classi focus:ring…) e permette di aprire subito il turno con Invio.
+  // Sta qui e non in TimelineGiorno, che a ogni ritorno dalla scheda "Settimana" rinasce: lo ripeterebbe senza un clic.
+  useEffect(() => {
+    if (!problemaAperto) return;
+    const elemento = document.getElementById(idElemento(problemaAperto));
+    elemento?.scrollIntoView({ block: 'center', inline: 'start' });
+    elemento?.focus({ preventScroll: true });
+  }, [problemaAperto]);
+
   if (errore?.codice === 'SETTIMANA_NON_TROVATA') {
     return <SettimanaMancante lunedi={lunedi} messaggio={errore.messaggio} onCreata={ricarica} />;
   }
@@ -71,7 +83,8 @@ function Settimana({ lunedi, giorno, competenzaId, onCambiaGiorno, onCambiaCompe
   if (!dati) return <p className="text-muted-foreground">Caricamento…</p>;
 
   const opzioni = dati.competenze.map((competenza) => ({ valore: competenza.id, testo: competenza.nome }));
-  const data = aggiungiGiorni(lunedi, giorno);
+  // Il giorno della timeline, già impostato in un turno nuovo. Dalla scheda "Settimana" si parte dal lunedì.
+  const data = aggiungiGiorni(lunedi, giorno ?? 0);
 
   function apriProblema(problema) {
     const turno = dati.settimana.turni.find((turno) => turno.id === problema.turno_id);
@@ -88,7 +101,7 @@ function Settimana({ lunedi, giorno, competenzaId, onCambiaGiorno, onCambiaCompe
 
   return (
     <>
-      {/* Se fallisce solo l'aggiornamento dopo un salvataggio, la timeline resta visibile sotto l'errore. */}
+      {/* Se fallisce solo l'aggiornamento dopo un salvataggio, i turni restano visibili sotto l'errore. */}
       <MessaggioErrore errore={errore} />
       <PannelloAvvisi problemi={dati.settimana.problemi} onApri={apriProblema} />
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -102,14 +115,24 @@ function Settimana({ lunedi, giorno, competenzaId, onCambiaGiorno, onCambiaCompe
         </div>
         <Button onClick={() => setFormAperto('nuovo')}>Nuovo turno</Button>
       </div>
-      <TimelineGiorno
-        data={data}
-        settimana={dati.settimana}
-        dipendenti={dati.dipendenti}
-        competenzaId={competenzaId}
-        problemaAperto={problemaAperto}
-        onApriTurno={setFormAperto}
-      />
+      {giorno === null ? (
+        <TabellaSettimana
+          settimana={dati.settimana}
+          dipendenti={dati.dipendenti}
+          competenzaId={competenzaId}
+          onApriGiorno={onCambiaGiorno}
+          onApriTurno={setFormAperto}
+        />
+      ) : (
+        <TimelineGiorno
+          data={data}
+          settimana={dati.settimana}
+          dipendenti={dati.dipendenti}
+          competenzaId={competenzaId}
+          problemaAperto={problemaAperto}
+          onApriTurno={setFormAperto}
+        />
+      )}
       {formAperto && (
         <FormTurno
           turno={formAperto === 'nuovo' ? null : formAperto}

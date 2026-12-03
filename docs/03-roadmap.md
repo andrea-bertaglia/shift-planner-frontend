@@ -36,7 +36,7 @@
   *Fatto quando:* un turno sovrapposto mostra l'errore del backend nel form; un turno oltre il residuo mostra il suggerimento e, dopo il salvataggio, l'avviso.
 - [x] **T21 · Avvisi e copertura** (US-09, US-11) — `PannelloAvvisi`, `RigaCopertura` in fondo alla timeline.
   *Fatto quando:* gli avvisi della settimana demo compaiono nel pannello; cliccandone uno si apre il giorno giusto.
-- [ ] **T22 · Vista settimanale** (US-10, US-12) — `TabellaSettimana`, passaggio timeline ↔ settimana.
+- [x] **T22 · Vista settimanale** (US-10, US-12) — `TabellaSettimana`, passaggio timeline ↔ settimana.
 
 > 🎯 **Traguardo MVP completo:** la demo (docs/01) funziona fino al punto 7.
 
